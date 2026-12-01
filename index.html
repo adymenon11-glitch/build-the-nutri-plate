@@ -4,1054 +4,476 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build the Nutri-Plate</title>
-
+<title>Build the Nutri-Plate!</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --blue: #258bd9;
-  --dark: #1768b2;
-  --sky: #eaf6ff;
-  --yellow: #ffcf52;
-  --green: #60bd79;
-  --ink: #24415e;
+  --blue:#65c7ed;
+  --dark:#174b70;
+  --yellow:#ffe28a;
+  --green:#8bd6a2;
+  --pink:#ffb6c8;
+  --white:#fff;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--sky);
-  font-family: Nunito, sans-serif;
-  color: var(--ink);
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Baloo 2',sans-serif;
+  background:linear-gradient(135deg,#8cddfa,#b8edff);
+  color:var(--dark);
+  min-height:100vh;
 }
-
-button { font-family: inherit; cursor: pointer; }
-
-header {
-  background: white;
-  padding: 15px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 3px 15px #1768b215;
-  position: sticky;
-  top: 0;
-  z-index: 5;
+button{font-family:inherit;cursor:pointer;border:0}
+header{
+  padding:18px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
 }
-
-.logo { font-weight: 900; font-size: 21px; color: var(--dark); }
-.logo span { color: #efa92d; }
-
-.tag {
-  background: #e5f3ff;
-  padding: 8px 13px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 900;
+.logo{font-size:27px;font-weight:800}
+.logo span{color:#ff9d40}
+main{max-width:1150px;margin:auto;padding:15px}
+.screen{display:none}
+.screen.active{display:block}
+.panel{
+  background:white;
+  border:4px solid #fff;
+  border-radius:28px;
+  padding:25px;
+  box-shadow:0 8px 0 #65b7d8;
+  margin-bottom:20px;
 }
-
-main {
-  max-width: 1150px;
-  margin: auto;
-  padding: 30px 20px 65px;
+h1{font-size:clamp(34px,6vw,55px);margin:5px 0}
+h2{margin:5px 0 12px}
+p{font-size:17px}
+.primary{
+  background:#ffbd59;
+  color:#70420c;
+  border-radius:18px;
+  padding:13px 27px;
+  font-size:19px;
+  font-weight:800;
+  box-shadow:0 5px 0 #e89b36;
 }
-
-.screen { display: none; }
-.screen.active { display: block; }
-
-.hero {
-  background: linear-gradient(135deg,#55b7fa,#2586d5);
-  color: white;
-  border-radius: 28px;
-  padding: 42px;
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: 20px;
-  align-items: center;
-  box-shadow: 0 12px 30px #328bd433;
+.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #e89b36}
+.secondary{
+  background:#e4f6ff;
+  color:var(--dark);
+  border-radius:14px;
+  padding:10px 18px;
+  font-weight:700;
+  font-size:16px;
 }
-
-.hero h1 {
-  font-size: clamp(38px,5vw,60px);
-  line-height: 1.05;
-  margin: 15px 0;
+.home{text-align:center;padding:55px 20px}
+.home-plate{font-size:100px;margin:15px}
+.level-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(115px,1fr));
+  gap:13px;
+  margin-top:20px;
 }
-
-.hero p { line-height: 1.7; font-size: 17px; }
-
-.food-art {
-  font-size: 75px;
-  text-align: center;
-  background: #ffffff25;
-  border: 3px solid #ffffff50;
-  border-radius: 50%;
-  width: 250px;
-  height: 250px;
-  display: grid;
-  place-items: center;
-  margin: auto;
-  animation: float 4s infinite ease-in-out;
+.level-card{
+  background:#e9f8ff;
+  border:3px solid #b8e7fa;
+  border-radius:18px;
+  padding:15px 8px;
+  color:var(--dark);
+  font-size:18px;
+  font-weight:800;
 }
-
-@keyframes float {
-  50% { transform: translateY(-10px); }
+.level-card:disabled{opacity:.45;cursor:not-allowed}
+.level-card.done{background:#d8f8df;border-color:#8bd6a2}
+.level-card small{display:block;font-size:13px}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
 }
-
-.primary {
-  background: var(--yellow);
-  color: #654600;
-  border: 0;
-  border-radius: 14px;
-  padding: 14px 22px;
-  font-weight: 900;
-  font-size: 16px;
-  box-shadow: 0 4px 0 #d99f27;
+.game-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(280px,360px);
+  gap:22px;
+  align-items:start;
 }
-
-.primary:hover { transform: translateY(-2px); }
-
-.secondary,.back {
-  background: #e0f1ff;
-  color: var(--dark);
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 17px;
-  font-weight: 900;
+.food-section,.plate-section{
+  background:white;
+  border-radius:24px;
+  padding:20px;
+  box-shadow:0 6px 0 #65b7d8;
 }
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 15px;
-  margin: 25px 0;
+.category{margin-top:17px}
+.category h3{
+  border-bottom:3px solid #e6f5fc;
+  padding-bottom:5px;
 }
-
-.feature,.panel,.level-card {
-  background: white;
-  border-radius: 19px;
-  padding: 19px;
-  box-shadow: 0 5px 18px #397da510;
+.food-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+  gap:10px;
 }
-
-.feature { text-align: center; }
-.feature-icon { font-size: 34px; }
-.feature p { font-size: 13px; color: #71899d; }
-
-h2 { color: var(--dark); }
-
-.heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin: 30px 0 15px;
+.food{
+  background:#f0faff;
+  border:2px solid #d6effa;
+  border-radius:16px;
+  padding:12px 7px;
+  min-height:112px;
+  color:var(--dark);
+  font-weight:700;
+  font-size:15px;
 }
-
-.level-grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 14px;
+.food:hover{background:#fff5d9;border-color:#ffc85d}
+.food.selected{background:#dff8e6;border-color:#65c985}
+.food .symbol{font-size:35px;display:block}
+.food small{display:block;color:#5e849b}
+.plate-section{text-align:center}
+.plate-circle{
+  width:270px;
+  height:270px;
+  max-width:100%;
+  aspect-ratio:1;
+  margin:20px auto;
+  border-radius:50%;
+  border:13px solid #d5e5ed;
+  background:#fffdf6;
+  box-shadow:inset 0 0 0 5px #f0f0e8,0 5px 12px #0002;
+  display:flex;
+  flex-wrap:wrap;
+  align-content:center;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:25px;
+  overflow:hidden;
 }
-
-.level-card {
-  border: 2px solid #d7edff;
-  text-align: center;
-  transition: .2s;
+.plate-food{
+  font-size:37px;
+  background:#fff;
+  border-radius:50%;
+  width:55px;
+  height:55px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 2px 5px #0002;
 }
-
-.level-card:not(:disabled):hover {
-  transform: translateY(-4px);
-  border-color: var(--blue);
+.empty-message{font-size:14px;color:#91a8b6}
+.meter{margin:15px 0;text-align:left}
+.meter-label{display:flex;justify-content:space-between;font-weight:700}
+.track{height:14px;background:#e7eff3;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:20px;transition:width .3s}
+.veg{background:#64c77f}
+.protein{background:#ffad65}
+.dairy{background:#73c8ec}
+.grain{background:#e9c36a}
+.fat{background:#eaa5c4}
+.selected-list{font-size:14px;min-height:30px;color:#57778b}
+.status{
+  background:#fff5d9;
+  padding:12px;
+  border-radius:14px;
+  font-weight:700;
+  margin:12px 0;
 }
-
-.level-card:disabled {
-  opacity: .55;
-  cursor: not-allowed;
+.game-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.complete{text-align:center;padding:45px 15px}
+.complete .trophy{font-size:85px}
+.hidden{display:none!important}
+@media(max-width:760px){
+  .game-layout{grid-template-columns:1fr}
+  .plate-section{order:-1}
+  .plate-circle{width:235px;height:235px}
 }
-
-.level-card strong {
-  font-size: 25px;
-  color: var(--dark);
-  display: block;
-}
-
-.level-card small {
-  display: block;
-  margin-top: 5px;
-  color: #71899d;
-}
-
-.scenario {
-  background: linear-gradient(120deg,#dff2ff,#fff);
-  padding: 20px;
-  border-radius: 18px;
-  margin: 18px 0;
-}
-
-.pill {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 20px;
-  background: #e3f3ff;
-  color: #1768b2;
-  font-weight: 900;
-  font-size: 12px;
-}
-
-.game-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-
-.food-list {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 10px;
-}
-
-.food-btn {
-  background: white;
-  border: 2px solid #d9edfb;
-  border-radius: 15px;
-  padding: 12px;
-  text-align: left;
-  color: var(--ink);
-  font-weight: 800;
-  min-height: 100px;
-}
-
-.food-btn:hover {
-  border-color: var(--blue);
-  background: #f6fbff;
-  transform: translateY(-2px);
-}
-
-.food-btn span.food-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  font-size: 29px;
-  margin-bottom: 5px;
-}
-
-.food-btn small {
-  display: block;
-  font-size: 11px;
-  color: #6b8297;
-  font-weight: 600;
-  margin-top: 4px;
-}
-
-/* REAL DINNER PLATE */
-
-.plate {
-  background: #dff1ff;
-  border-radius: 20px;
-  padding: 18px;
-  text-align: center;
-}
-
-.plate-circle {
-  width: min(100%,310px);
-  aspect-ratio: 1;
-  margin: 15px auto;
-  background: radial-gradient(
-    circle,
-    #ffffff 0%,
-    #ffffff 76%,
-    #f0f7fc 77%,
-    #e2f0fa 82%,
-    #ffffff 83%
-  );
-  border: 10px solid #c5e1f5;
-  border-radius: 50%;
-  display: flex;
-  align-content: center;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  padding: 24px;
-  box-shadow:
-    0 6px 16px #1768b225,
-    inset 0 0 0 3px #e6f3fc;
-  transition: .2s;
-}
-
-.plate-food {
-  background: #eaf6ff;
-  border: 1px solid #d4eafa;
-  border-radius: 12px;
-  padding: 8px;
-  font-size: 29px;
-  min-width: 55px;
-  animation: foodPop .3s ease-out;
-}
-
-.plate-food small {
-  display: block;
-  font-size: 10px;
-  font-weight: 900;
-  margin-top: 3px;
-}
-
-@keyframes foodPop {
-  from {
-    transform: scale(.3) rotate(-15deg);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1) rotate(0);
-    opacity: 1;
-  }
-}
-
-.empty {
-  color: #91a9bc;
-  font-weight: 800;
-  font-size: 14px;
-  padding: 20px;
-}
-
-.plate-hint {
-  color: #7994aa;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.selection-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 12px;
-}
-
-.selected-chip {
-  background: #e5f3ff;
-  padding: 7px 10px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.selected-chip button {
-  border: 0;
-  background: none;
-  color: #c44;
-  font-weight: 900;
-  margin-left: 5px;
-  font-size: 16px;
-}
-
-/* CUSTOM MILK CARTON */
-
-.milk-carton {
-  position: relative;
-  display: inline-flex;
-  width: 38px;
-  height: 46px;
-  margin: 5px 2px 0;
-  background: linear-gradient(90deg,#ffffff,#edf7ff);
-  border: 2px solid #8fc5eb;
-  border-radius: 3px 3px 7px 7px;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  color: #2586d5;
-  font-size: 8px;
-  font-weight: 900;
-  box-shadow: 0 2px 4px #1768b220;
-  vertical-align: middle;
-  flex-shrink: 0;
-}
-
-.milk-carton::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  left: 5px;
-  width: 24px;
-  height: 7px;
-  background: #2586d5;
-  clip-path: polygon(20% 0,80% 0,100% 100%,0 100%);
-  border-radius: 2px;
-}
-
-.milk-carton .drop {
-  font-size: 14px;
-  line-height: 16px;
-}
-
-.milk-carton.small {
-  transform: scale(.85);
-  transform-origin: center;
-  margin: 0;
-}
-
-.meter-row { margin: 15px 0; }
-
-.meter-head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 900;
-  margin-bottom: 6px;
-}
-
-.track {
-  height: 13px;
-  background: #e6eef4;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.fill {
-  height: 100%;
-  width: 0;
-  background: var(--green);
-  border-radius: 20px;
-  transition: width .3s;
-}
-
-.meter-note {
-  font-size: 11px;
-  color: #71899d;
-  margin-top: 4px;
-}
-
-.game-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 18px;
-}
-
-.notice {
-  font-size: 12px;
-  color: #71899d;
-  line-height: 1.5;
-}
-
-.result {
-  text-align: center;
-  padding: 35px;
-  background: white;
-  border-radius: 22px;
-  margin-top: 20px;
-}
-
-.result .big { font-size: 65px; }
-
-footer {
-  text-align: center;
-  color: #71899d;
-  padding: 25px;
-  font-size: 13px;
-}
-
-@media(max-width:750px) {
-  .hero {
-    grid-template-columns: 1fr;
-    text-align: center;
-    padding: 28px 20px;
-  }
-  .food-art {
-    width: 190px;
-    height: 190px;
-    font-size: 60px;
-  }
-  .features { grid-template-columns: 1fr; }
-  .level-grid { grid-template-columns: repeat(2,1fr); }
-  .game-layout { grid-template-columns: 1fr; }
-  .heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-/* FIX: Make the plate clearly visible */
-#plate,
-.plate-circle {
-  display: flex !important;
-  width: 280px !important;
-  height: 280px !important;
-  min-width: 280px;
-  min-height: 280px;
-  aspect-ratio: 1 / 1;
-  border: 12px solid #d9e4ec !important;
-  border-radius: 50% !important;
-  background: #ffffff !important;
-  box-shadow:
-    0 0 0 5px #ffffff,
-    0 8px 20px rgba(0,0,0,0.15);
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin: 20px auto;
-  box-sizing: border-box;
-  position: relative;
-  overflow: visible;
-  z-index: 2;
-}</style>
+</style>
 </head>
 
 <body>
-
 <header>
-  <div class="logo">🥗 NUTRI<span>PLATE</span></div>
-  <div class="tag">⭐ NUTRITION ADVENTURE</div>
+  <div class="logo">🥗 Nutri<span>Plate</span></div>
+  <button class="secondary" onclick="goHome()">⌂ Home</button>
 </header>
 
 <main>
-
-<!-- HOME PAGE -->
-
 <section id="home" class="screen active">
-  <div class="hero">
-    <div>
-      <span class="pill">THE ULTIMATE FOOD CHALLENGE</span>
-      <h1>BUILD THE<br>NUTRI-PLATE!</h1>
-      <p>
-        Choose your foods, create balanced plates
-        and discover the power of good nutrition.
-        Are you ready?
-      </p>
-      <button class="primary" onclick="showLevels()">
-        START PLAYING →
-      </button>
-    </div>
-    <div class="food-art">🥦 🥕 🍓 🥑</div>
-  </div>
-
-  <div class="features">
-    <div class="feature">
-      <div class="feature-icon">🍽️</div>
-      <h3>Build Your Plate</h3>
-      <p>Explore different food groups.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">📊</div>
-      <h3>Nutri-Meter</h3>
-      <p>Watch your progress update live.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🏆</div>
-      <h3>Earn Rewards</h3>
-      <p>Complete challenges and unlock levels.</p>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h2>🌟 Your adventure awaits!</h2>
-    <p>20 challenges, new situations and plenty of food choices.</p>
-    <button class="primary" onclick="showLevels()">
-      EXPLORE LEVELS →
-    </button>
+  <div class="panel home">
+    <div class="home-plate">🥗</div>
+    <h1>Build the Nutri-Plate!</h1>
+    <p>Choose the right foods, fill your plate and help everyone build healthier meals!</p>
+    <button class="primary" onclick="showLevels()">Let's Play!</button>
   </div>
 </section>
 
-<!-- LEVEL SELECTION -->
-
 <section id="levels" class="screen">
-  <button class="back" onclick="showHome()">← Home</button>
+  <div class="panel">
+    <h1>Choose a Level 🌟</h1>
+    <p>Complete each challenge to unlock the next one.</p>
+    <div id="levelGrid" class="level-grid"></div>
+  </div>
+</section>
 
-  <div class="heading">
-    <div>
-      <h1>Choose Your Challenge! 🏆</h1>
-      <p>Complete a level to unlock the next.</p>
-    </div>
+<section id="game" class="screen">
+  <div class="topbar">
+    <button class="secondary" onclick="showLevels()">← Levels</button>
+    <strong id="levelNumber">LEVEL 1</strong>
     <strong id="progressText">0 / 20 completed</strong>
   </div>
 
-  <div class="level-grid" id="levelGrid"></div>
-</section>
-
-<!-- GAME SCREEN -->
-
-<section id="game" class="screen">
-
-  <div class="topline">
-    <button class="back" onclick="showLevels()">← All levels</button>
-    <span class="pill" id="levelLabel">LEVEL 01</span>
-    <strong id="starCount">⭐ 0 stars</strong>
-  </div>
-
-  <div class="scenario">
-    <span class="pill" id="difficulty">BEGINNER</span>
-    <h2 id="scenarioTitle"></h2>
-    <p id="scenarioDescription"></p>
-    <strong>🎯 YOUR MISSION</strong>
-    <p id="mission"></p>
+  <div class="panel">
+    <h2 id="scenarioTitle">Your challenge</h2>
+    <p id="scenarioText"></p>
+    <div class="status" id="goalText"></div>
   </div>
 
   <div class="game-layout">
-
-    <!-- FOOD SELECTION -->
-
-    <div class="panel">
-      <h2>🧺 Choose your foods</h2>
-      <p class="notice">
-        Select foods to add them to your plate.
-        You can remove choices at any time.
-      </p>
-      <div id="foodList" class="food-list"></div>
+    <div class="food-section">
+      <h2>🍎 Choose your foods</h2>
+      <p>Tap a food to add it to your plate. Tap it again to remove it.</p>
+      <div id="foodChoices"></div>
     </div>
 
-    <!-- PLATE AND METER -->
-
-    <div class="panel">
-      <h2>🍽️ Your Nutri-Plate</h2>
-
-      <div class="plate">
-        <div class="plate-circle" id="plate">
-          <span class="empty">
-            Your plate is waiting for food!
-          </span>
-        </div>
-
-        <strong id="plateCount">0 foods selected</strong>
-        <p class="plate-hint">
-          Your selected foods will appear here!
-        </p>
+    <div class="plate-section">
+      <h2>🍽️ Your Plate</h2>
+      <!-- THE ACTUAL PLATE ELEMENT -->
+      <div class="plate-circle" id="plate">
+        <span class="empty-message" id="emptyMessage">Your plate is empty!<br>Choose some foods.</span>
       </div>
-
-      <div class="selection-list" id="selectedList"></div>
-
-      <h2>📊 Your Nutri-Meter</h2>
+      <div class="selected-list" id="selectedList">No foods selected</div>
+      <h2>📊 Nutri-Meter</h2>
       <div id="meters"></div>
-
-      <p class="notice">
-        The bars show simplified food-group portions
-        against this level's game targets. They are
-        educational estimates, not medical nutrition advice.
-      </p>
-
+      <div id="feedback" class="status">Start adding foods!</div>
       <div class="game-actions">
-        <button class="secondary" onclick="resetPlate()">
-          CLEAR PLATE
-        </button>
-        <button class="primary" onclick="checkPlate()">
-          CHECK MY PLATE ✓
-        </button>
+        <button class="secondary" onclick="clearPlate()">Clear plate</button>
+        <button class="primary" onclick="checkPlate()">Check plate ✓</button>
       </div>
     </div>
-
-  </div>
-
-  <div id="result"></div>
-</section>
-
-<!-- COMPLETION SCREEN -->
-
-<section id="finish" class="screen">
-  <div class="result">
-    <div class="big">🏆</div>
-    <h1>Nutrition Champion!</h1>
-    <p>You have completed all 20 challenges!</p>
-    <button class="primary" onclick="showLevels()">
-      VIEW YOUR LEVELS
-    </button>
   </div>
 </section>
 
+<section id="complete" class="screen">
+  <div class="panel complete">
+    <div class="trophy">🏆</div>
+    <h1 id="completeTitle">Level completed!</h1>
+    <p id="completeMessage">Great work building a balanced plate.</p>
+    <button class="primary" onclick="nextLevel()">Next Level →</button>
+    <br><br>
+    <button class="secondary" onclick="showLevels()">Back to levels</button>
+  </div>
+</section>
 </main>
 
-<footer>
-  BUILD THE NUTRI-PLATE • LEARN • BUILD • BALANCE
-</footer>
-
 <script>
-
-// ALL 20 LEVELS
-
-const levels = [
-["Malnourished Teenager","A teenager has an inadequate diet and needs a balanced, nutrient-rich meal to support normal growth and development.","Build a varied meal with all five food groups.",[2,2,1,2,1]],
-["Growing Teenager","A growing teenager needs a variety of foods from different food groups.","Create a varied and balanced plate.",[2,2,1,2,1]],
-["Low Iron Intake","A teenager needs to learn about iron-rich foods and foods containing vitamin C.","Choose protein and vegetable options that contribute iron and variety.",[2,2,1,2,1]],
-["Low Calcium Intake","A teenager has limited calcium-rich foods in their usual meals.","Include calcium-rich foods or suitable alternatives.",[2,2,2,2,1]],
-["Low Energy Intake","A teenager needs a meal containing a variety of energy-giving foods.","Include grains, protein, vegetables and healthy fats.",[2,2,1,3,1]],
-["Teenage Athlete","An active teenager needs a balanced meal to support an active lifestyle.","Include carbohydrates, protein and a variety of other food groups.",[2,2,1,3,1]],
-["Vegetarian Teenager","A vegetarian teenager wants to include a variety of plant-based protein sources.","Build a balanced vegetarian plate.",[2,2,1,2,1]],
-["Poor Dietary Variety","A teenager eats a very limited variety of foods.","Choose foods from all five groups.",[2,2,1,2,1]],
-["Low Fibre Intake","A teenager needs to learn about fibre-rich foods.","Include vegetables, fruit and whole grains.",[2,1,1,2,1]],
-["Hydration Challenge","A teenager needs a varied meal and suitable drinks throughout the day.","Build a balanced plate and remember water.",[2,2,1,2,1]],
-["Lactose Intolerance","A teenager avoids lactose and needs suitable calcium-rich alternatives.","Choose fortified alternatives and other balanced foods.",[2,2,1,2,1]],
-["Nut Allergy","A teenager must avoid nuts while choosing a varied meal.","Build a balanced plate without nut ingredients.",[2,2,1,2,1]],
-["Limited Food Availability","Only a small selection of ingredients is available.","Make a balanced plate from the available options.",[2,2,1,2,1]],
-["Processed Food Challenge","A teenager wants to include more varied, minimally processed foods.","Choose a variety of whole and nourishing foods.",[2,2,1,2,1]],
-["Multiple Nutritional Gaps","A teenager needs to improve variety across several food groups.","Meet all five food-group targets.",[2,2,2,2,1]],
-["Endurance Athlete","An active teenager needs a meal with a variety of energy and recovery-supporting foods.","Include grains, protein, vegetables and healthy fats.",[2,2,1,3,2]],
-["Vegan Teenager","A teenager follows a fully plant-based diet.","Use plant proteins and fortified dairy alternatives.",[2,2,1,2,1]],
-["Budget Meal Challenge","A family wants to prepare a nutritious meal using affordable foods.","Build a varied plate using budget-friendly ingredients.",[2,2,1,2,1]],
-["Limited Food Choices","Only a few food options are available for this challenge.","Meet as many food-group targets as possible.",[2,2,1,2,1]],
-["Ultimate Nutrition Challenge","A final challenge combines different food preferences and nutritional needs.","Create a varied, balanced plate across all five food groups.",[3,3,2,3,2]]
-];
-
-// FOOD GROUPS
-
-const groups = [
- {name:"Vegetables",icon:"🥦",key:"veg"},
- {name:"Protein",icon:"🍗",key:"protein"},
- {name:"Dairy & alternatives",icon:"🥛",key:"dairy"},
- {name:"Carbohydrates",icon:"🍞",key:"carbs"},
- {name:"Healthy fats",icon:"🥑",key:"fats"}
-];
-
-// AVAILABLE FOODS
-// MILK is a custom illustration, not an emoji.
-
 const foods = [
- ["🥦","Broccoli","veg"],
- ["🥕","Carrots","veg"],
- ["🍅","Tomatoes","veg"],
- ["🥬","Spinach","veg"],
- ["🫑","Bell peppers","veg"],
- ["🥒","Cucumber","veg"],
-
- ["🥚","Eggs","protein"],
- ["🫘","Lentils","protein"],
- ["🧆","Chickpeas","protein"],
- ["🐟","Fish","protein"],
- ["🍗","Chicken","protein"],
- ["🧀","Tofu","protein"],
-
- ["MILK","Milk","dairy"],
- ["🥣","Yogurt","dairy"],
- ["🧀","Cheese","dairy"],
- ["MILK","Fortified soy milk","dairy"],
- ["🧊","Calcium-set tofu","dairy"],
-
- ["🍚","Brown rice","carbs"],
- ["🍞","Whole wheat bread","carbs"],
- ["🥔","Potatoes","carbs"],
- ["🌾","Oats","carbs"],
- ["🍝","Whole wheat pasta","carbs"],
-
- ["🥑","Avocado","fats"],
- ["🫒","Olive oil","fats"],
- ["🌻","Sunflower seeds","fats"]
+  {id:"carrot",name:"Carrot",icon:"🥕",group:"veg"},
+  {id:"broccoli",name:"Broccoli",icon:"🥦",group:"veg"},
+  {id:"spinach",name:"Spinach",icon:"🥬",group:"veg"},
+  {id:"tomato",name:"Tomato",icon:"🍅",group:"veg"},
+  {id:"corn",name:"Corn",icon:"🌽",group:"veg"},
+  {id:"cucumber",name:"Cucumber",icon:"🥒",group:"veg"},
+  {id:"apple",name:"Apple",icon:"🍎",group:"veg"},
+  {id:"banana",name:"Banana",icon:"🍌",group:"veg"},
+  {id:"egg",name:"Egg",icon:"🥚",group:"protein"},
+  {id:"fish",name:"Fish",icon:"🐟",group:"protein"},
+  {id:"beans",name:"Beans",icon:"🫘",group:"protein"},
+  {id:"chicken",name:"Chicken",icon:"🍗",group:"protein"},
+  {id:"lentils",name:"Lentils",icon:"🥣",group:"protein"},
+  {id:"milk",name:"Milk",icon:"MILK",group:"dairy"},
+  {id:"cheese",name:"Cheese",icon:"🧀",group:"dairy"},
+  {id:"yogurt",name:"Yogurt",icon:"🥛",group:"dairy"},
+  {id:"rice",name:"Rice",icon:"🍚",group:"grain"},
+  {id:"bread",name:"Wholegrain bread",icon:"🍞",group:"grain"},
+  {id:"oats",name:"Oats",icon:"🥣",group:"grain"},
+  {id:"potato",name:"Potato",icon:"🥔",group:"grain"},
+  {id:"nuts",name:"Nuts",icon:"🥜",group:"fat"},
+  {id:"avocado",name:"Avocado",icon:"🥑",group:"fat"},
+  {id:"olive",name:"Olive oil",icon:"🫒",group:"fat"}
 ];
 
-// GAME STATE
+const groups = {
+  veg:{name:"Vegetables & Fruit",color:"veg"},
+  protein:{name:"Protein",color:"protein"},
+  dairy:{name:"Dairy",color:"dairy"},
+  grain:{name:"Grains & Carbohydrates",color:"grain"},
+  fat:{name:"Healthy Fats",color:"fat"}
+};
 
-let current = 0;
-let selected = [];
+const scenarios = [
+  ["The Growing Teen","A teenager needs a varied meal to support growth and everyday activity.",[2,1,1,1,1]],
+  ["The Active Student","A student needs a balanced meal to support a busy school day.",[2,1,1,2,1]],
+  ["The Energy Builder","Build a meal with energy-giving foods and enough protein.",[2,2,1,2,1]],
+  ["The Strong Bones Challenge","Choose foods that provide calcium alongside a balanced meal.",[2,1,2,1,1]],
+  ["The Plant Power Challenge","Create a balanced meal using plant-based protein choices.",[2,2,1,2,1]],
+  ["The Sports Day Meal","An active student needs a mix of energy and nutrients.",[2,2,1,2,1]],
+  ["The Colourful Plate","Try to include a variety of colourful fruit and vegetables.",[3,1,1,1,1]],
+  ["The Healthy Breakfast","Build a balanced breakfast with different food groups.",[2,1,1,2,1]],
+  ["The Protein Challenge","Choose a meal that includes a good source of protein.",[2,2,1,1,1]],
+  ["The Calcium Challenge","Include dairy or a suitable alternative in your meal.",[2,1,2,1,1]],
+  ["The Wholegrain Challenge","Include grains and a variety of other food groups.",[2,1,1,2,1]],
+  ["The Balanced Lunch","Create a meal with all five food groups.",[2,2,1,2,1]],
+  ["The Vegetarian Plate","Build a balanced vegetarian meal.",[2,2,1,2,1]],
+  ["The Healthy Fats Challenge","Remember to include a source of healthy fats.",[2,1,1,1,2]],
+  ["The Variety Challenge","Use a variety of foods from different groups.",[3,2,1,1,1]],
+  ["The School Lunchbox","Make a nutritious meal suitable for a school day.",[2,1,1,2,1]],
+  ["The Recovery Meal","Build a varied meal with protein and energy sources.",[2,2,1,2,1]],
+  ["The Five Groups","Make sure all five food groups are represented.",[2,1,1,2,1]],
+  ["The Super Plate","Create a colourful, varied and balanced meal.",[3,2,1,2,1]],
+  ["The Nutri-Plate Master","Your final challenge: build a balanced plate using all five groups!",[3,2,2,2,1]]
+];
 
-let unlocked = Number(localStorage.getItem("nutriUnlocked") || 1);
-let completed = JSON.parse(
-  localStorage.getItem("nutriCompleted") || "[]"
-);
+let currentLevel=0;
+let selected=[];
+let completed=JSON.parse(localStorage.getItem("nutriCompleted")||"[]");
+let unlocked=Math.max(1,Number(localStorage.getItem("nutriUnlocked")||1));
 
-// MILK CARTON DISPLAY FUNCTION
-
-function foodIcon(icon) {
-  if (icon === "MILK") {
-    return `
-      <span class="milk-carton">
-        <span class="drop">💧</span>
-        MILK
-      </span>
-    `;
-  }
-  return icon;
-}
-
-// SCREEN NAVIGATION
-
-function show(id) {
-  document.querySelectorAll(".screen").forEach(s =>
-    s.classList.remove("active")
-  );
-
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
-
-  window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function showHome() {
-  show("home");
-}
-
-function showLevels() {
+function goHome(){showScreen("home")}
+function showLevels(){
+  showScreen("levels");
   renderLevels();
-  show("levels");
 }
-
-// LEVEL SELECTION
-
-function renderLevels() {
-  const grid = document.getElementById("levelGrid");
-  grid.innerHTML = "";
-
-  document.getElementById("progressText").textContent =
-    completed.length + " / 20 completed";
-
-  levels.forEach((level,i) => {
-    let n = i+1;
-    let locked = n > unlocked;
-
-    let card = document.createElement("button");
-    card.className = "level-card";
-    card.disabled = locked;
-
-    card.innerHTML = `
-      <strong>${String(n).padStart(2,"0")}</strong>
-      <b>${level[0]}</b>
-      <small>
-        ${completed.includes(n) ? "⭐ COMPLETED" :
-          locked ? "🔒 LOCKED" : "▶ PLAY LEVEL"}
-      </small>
-    `;
-
-    card.onclick = () => startLevel(i);
-    grid.appendChild(card);
+function renderLevels(){
+  const grid=document.getElementById("levelGrid");
+  grid.innerHTML="";
+  scenarios.forEach((s,i)=>{
+    const btn=document.createElement("button");
+    btn.className="level-card"+(completed.includes(i)?" done":"");
+    btn.disabled=i+1>unlocked;
+    btn.innerHTML=(completed.includes(i)?"⭐ ":"")+ "Level "+(i+1)+
+      "<small>"+(i+1>unlocked?"🔒 Locked":completed.includes(i)?"Completed":"Play →")+"</small>";
+    btn.onclick=()=>startLevel(i);
+    grid.appendChild(btn);
   });
 }
-
-// START LEVEL
-
-function startLevel(i) {
-  current = i;
-  selected = [];
-
-  let l = levels[i];
-
-  document.getElementById("levelLabel").textContent =
-    "LEVEL " + String(i+1).padStart(2,"0");
-
-  document.getElementById("difficulty").textContent =
-    i < 5 ? "BEGINNER" :
-    i < 10 ? "INTERMEDIATE" :
-    i < 15 ? "ADVANCED" : "EXPERT";
-
-  document.getElementById("scenarioTitle").textContent = l[0];
-  document.getElementById("scenarioDescription").textContent = l[1];
-  document.getElementById("mission").textContent = l[2];
-
-  document.getElementById("starCount").textContent =
-    "⭐ " + completed.length + " stars";
-
-  document.getElementById("result").innerHTML = "";
-
+function startLevel(i){
+  currentLevel=i;
+  selected=[];
+  const s=scenarios[i];
+  document.getElementById("levelNumber").textContent="LEVEL "+(i+1);
+  document.getElementById("progressText").textContent=completed.length+" / 20 completed";
+  document.getElementById("scenarioTitle").textContent=s[0];
+  document.getElementById("scenarioText").textContent=s[1];
+  document.getElementById("goalText").textContent="Your targets: Vegetables/Fruit "+s[2][0]+", Protein "+s[2][1]+", Dairy "+s[2][2]+", Grains "+s[2][3]+", Healthy fats "+s[2][4]+".";
   renderFoods();
   renderPlate();
   renderMeters();
-
-  show("game");
+  document.getElementById("feedback").textContent="Choose foods to build your plate!";
+  showScreen("game");
 }
-
-// FOOD SELECTION
-
-function renderFoods() {
-  const list = document.getElementById("foodList");
-  list.innerHTML = "";
-
-  foods.forEach((food,i) => {
-    const b = document.createElement("button");
-    b.className = "food-btn";
-
-    b.innerHTML = `
-      <span class="food-icon">${foodIcon(food[0])}</span>
-      ${food[1]}
-      <small>${groups.find(g => g.key === food[2]).name}</small>
-    `;
-
-    b.onclick = () => addFood(i);
-
-    list.appendChild(b);
+function foodIcon(icon){
+  if(icon==="MILK"){
+    return '<span class="milk-carton"><span style="font-size:26px">🥛</span><br><b style="font-size:10px">MILK</b></span>';
+  }
+  return icon;
+}
+function renderFoods(){
+  const container=document.getElementById("foodChoices");
+  container.innerHTML="";
+  Object.keys(groups).forEach(key=>{
+    const section=document.createElement("div");
+    section.className="category";
+    section.innerHTML="<h3>"+groups[key].name+"</h3>";
+    const grid=document.createElement("div");
+    grid.className="food-grid";
+    foods.filter(f=>f.group===key).forEach(f=>{
+      const btn=document.createElement("button");
+      btn.className="food"+(selected.includes(f.id)?" selected":"");
+      btn.innerHTML='<span class="symbol">'+foodIcon(f.icon)+'</span>'+f.name+
+        '<small>'+(selected.includes(f.id)?"Added ✓":"Tap to add")+'</small>';
+      btn.onclick=()=>toggleFood(f.id);
+      grid.appendChild(btn);
+    });
+    section.appendChild(grid);
+    container.appendChild(section);
   });
 }
-
-function addFood(i) {
-  if (selected.length >= 15) {
-    alert("Your plate has reached the game selection limit.");
-    return;
+function toggleFood(id){
+  if(selected.includes(id))selected=selected.filter(x=>x!==id);
+  else selected.push(id);
+  renderFoods();
+  renderPlate();
+  renderMeters();
+}
+function renderPlate(){
+  const plate=document.getElementById("plate");
+  plate.innerHTML="";
+  if(selected.length===0){
+    plate.innerHTML='<span class="empty-message">Your plate is empty!<br>Choose some foods.</span>';
+  }else{
+    selected.forEach(id=>{
+      const f=foods.find(x=>x.id===id);
+      const item=document.createElement("div");
+      item.className="plate-food";
+      item.innerHTML=foodIcon(f.icon);
+      item.title=f.name;
+      plate.appendChild(item);
+    });
   }
-
-  selected.push(i);
-
-  document.getElementById("result").innerHTML = "";
-
-  renderPlate();
-  renderMeters();
+  document.getElementById("selectedList").textContent=
+    selected.length?selected.map(id=>foods.find(f=>f.id===id).name).join(" • "):"No foods selected";
 }
-
-function removeFood(position) {
-  selected.splice(position,1);
-
-  document.getElementById("result").innerHTML = "";
-
-  renderPlate();
-  renderMeters();
-}
-
-function resetPlate() {
-  selected = [];
-
-  document.getElementById("result").innerHTML = "";
-
-  renderPlate();
-  renderMeters();
-}
-
-// FOOD GROUP TOTALS
-
-function totals() {
-  let t = {
-    veg:0,
-    protein:0,
-    dairy:0,
-    carbs:0,
-    fats:0
-  };
-
-  selected.forEach(i => {
-    t[foods[i][2]]++;
+function getCounts(){
+  const counts={veg:0,protein:0,dairy:0,grain:0,fat:0};
+  selected.forEach(id=>{
+    const f=foods.find(x=>x.id===id);
+    if(f)counts[f.group]++;
   });
-
-  return t;
+  return counts;
 }
-
-// DRAW FOOD INSIDE THE PLATE
-
-function renderPlate() {
-  const plate = document.getElementById("plate");
-
-  if (selected.length === 0) {
-    plate.innerHTML = `
-      <span class="empty">
-        Your plate is waiting for food!
-      </span>
-    `;
-  } else {
-    plate.innerHTML = selected.map((i,p) => `
-      <div class="plate-food">
-        ${foodIcon(foods[i][0])}
-        <small>${foods[i][1]}</small>
-      </div>
-    `).join("");
-  }
-
-  document.getElementById("plateCount").textContent =
-    selected.length + " foods selected";
-
-  document.getElementById("selectedList").innerHTML =
-    selected.map((i,p) => `
-      <span class="selected-chip">
-        ${foodIcon(foods[i][0])}
-        ${foods[i][1]}
-        <button onclick="removeFood(${p})">×</button>
-      </span>
-    `).join("");
+function renderMeters(){
+  const counts=getCounts();
+  const targets=scenarios[currentLevel][2];
+  const keys=Object.keys(groups);
+  document.getElementById("meters").innerHTML=keys.map((key,i)=>{
+    const amount=Math.min(100,counts[key]/targets[i]*100);
+    return '<div class="meter"><div class="meter-label"><span>'+groups[key].name+
+      '</span><span>'+counts[key]+' / '+targets[i]+'</span></div>'+
+      '<div class="track"><div class="fill '+key+'" style="width:'+amount+'%"></div></div></div>';
+  }).join("");
 }
-
-// LIVE NUTRI-METER
-
-function renderMeters() {
-  let t = totals();
-  let targets = levels[current][3];
-
-  document.getElementById("meters").innerHTML =
-    groups.map((g,i) => {
-
-      let amount = t[g.key];
-      let target = targets[i];
-
-      let pct = Math.min(100,amount/target*100);
-
-      return `
-        <div class="meter-row">
-          <div class="meter-head">
-            <span>${g.icon} ${g.name}</span>
-            <span>${amount} / ${target} portions</span>
-          </div>
-
-          <div class="track">
-            <div class="fill" style="width:${pct}%"></div>
-          </div>
-
-          <div class="meter-note">
-            ${amount >= target ?
-              "✓ Target reached" :
-              "Keep building your plate"}
-          </div>
-        </div>
-      `;
-    }).join("");
+function clearPlate(){
+  selected=[];
+  renderFoods();
+  renderPlate();
+  renderMeters();
+  document.getElementById("feedback").textContent="Plate cleared. Try again!";
 }
-
-// CHECK PLATE
-
-function checkPlate() {
-  const t = totals();
-  const targets = levels[current][3];
-
-  let missing = groups.filter((g,i) =>
-    t[g.key] < targets[i]
-  );
-
-  let box = document.getElementById("result");
-
-  if (missing.length) {
-    box.innerHTML = `
-      <div class="result">
-        <div class="big">🧩</div>
-        <h2>Almost there!</h2>
-        <p>Your plate still needs:</p>
-        <b>${missing.map(g => g.name).join(", ")}</b>
-        <p>Check your Nutri-Meter and add the missing food groups.</p>
-      </div>
-    `;
+function checkPlate(){
+  const counts=getCounts();
+  const targets=scenarios[currentLevel][2];
+  const keys=Object.keys(groups);
+  const missing=keys.filter((key,i)=>counts[key]<targets[i]);
+  if(missing.length){
+    document.getElementById("feedback").textContent=
+      "Keep going! You still need: "+missing.map(k=>groups[k].name).join(", ")+".";
     return;
   }
-
-  let n = current+1;
-
-  if (!completed.includes(n)) {
-    completed.push(n);
-  }
-
-  if (n < 20) {
-    unlocked = Math.max(unlocked,n+1);
-  }
-
+  if(!completed.includes(currentLevel))completed.push(currentLevel);
+  unlocked=Math.max(unlocked,Math.min(20,currentLevel+2));
   localStorage.setItem("nutriCompleted",JSON.stringify(completed));
   localStorage.setItem("nutriUnlocked",unlocked);
-
-  document.getElementById("starCount").textContent =
-    "⭐ " + completed.length + " stars";
-
-  box.innerHTML = `
-    <div class="result">
-      <div class="big">🌟</div>
-      <h2>Level completed!</h2>
-      <p>Wonderful work! You've met all the food-group targets for this challenge.</p>
-      <h2>⭐ +1 STAR</h2>
-
-      ${n < 20 ?
-        `<button class="primary" onclick="startLevel(${n})">
-          NEXT LEVEL →
-        </button>` :
-        `<button class="primary" onclick="showFinish()">
-          FINISH GAME →
-        </button>`
-      }
-
-      <button class="secondary" onclick="showLevels()">
-        LEVELS
-      </button>
-    </div>
-  `;
+  document.getElementById("completeTitle").textContent="Level "+(currentLevel+1)+" completed!";
+  document.getElementById("completeMessage").textContent=
+    "Fantastic work! You built a plate that meets the challenge.";
+  document.getElementById("progressText").textContent=completed.length+" / 20 completed";
+  showScreen("complete");
 }
-
-// INITIALISE
-
-renderLevels();
-
+function nextLevel(){
+  if(currentLevel<19 && currentLevel+1<unlocked){
+    startLevel(currentLevel+1);
+  }else if(currentLevel<19){
+    showLevels();
+  }else{
+    document.getElementById("completeTitle").textContent="You are a Nutri-Plate Master!";
+    document.getElementById("completeMessage").textContent="You completed all 20 levels. Well done!";
+    showScreen("complete");
+  }
+}
 </script>
-
 </body>
 </html>
