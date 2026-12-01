@@ -1,1 +1,390 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build the Nutri-Plate!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --blue: #42a5f5;
+  --dark-blue: #1768b2;
+  --yellow: #ffcf52;
+  --green: #65c878;
+  --white: #ffffff;
+  --ink: #24415e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink);
+  background: #eaf6ff;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+header {
+  background: #fff;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 15px #1b70aa15;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.logo { font-size: 21px; font-weight: 900; color: var(--dark-blue); }
+.logo span { color: #f3a82d; }
+
+.header-tag {
+  background: #e4f5ff;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+main { max-width: 1100px; margin: auto; padding: 35px 22px 70px; }
+
+.hero {
+  background: linear-gradient(135deg,#55b7fa,#2586d5);
+  border-radius: 30px;
+  padding: 45px 35px;
+  color: white;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 12px 30px #328bd433;
+  overflow: hidden;
+}
+
+.eyebrow {
+  background: #ffffff30;
+  border: 1px solid #ffffff60;
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.hero h1 {
+  font-size: clamp(35px,5vw,58px);
+  line-height: 1.05;
+  margin: 18px 0 12px;
+  font-weight: 900;
+}
+
+.hero p { font-size: 17px; line-height: 1.7; max-width: 460px; }
+
+.food-art {
+  background: #ffffff25;
+  border: 3px solid #ffffff50;
+  border-radius: 50%;
+  width: min(100%,300px);
+  aspect-ratio: 1;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  font-size: 85px;
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+}
+
+.food-art .food-small {
+  position: absolute;
+  font-size: 45px;
+}
+.food-small.one { top: 5%; right: 5%; }
+.food-small.two { bottom: 5%; left: 3%; }
+.food-small.three { bottom: 10%; right: 0; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.primary-btn {
+  background: var(--yellow);
+  color: #654600;
+  border: 0;
+  border-radius: 16px;
+  padding: 15px 25px;
+  font-size: 17px;
+  font-weight: 900;
+  box-shadow: 0 5px 0 #d99f27;
+  transition: .2s;
+}
+.primary-btn:hover { transform: translateY(-3px); }
+.primary-btn:active { transform: translateY(2px); box-shadow: none; }
+
+.secondary-btn {
+  border: 2px solid #ffffffa0;
+  color: white;
+  background: transparent;
+  padding: 13px 20px;
+  border-radius: 15px;
+  font-weight: 800;
+  margin-left: 8px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+  margin: 28px 0;
+}
+
+.feature {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 5px 18px #397da510;
+}
+.feature-icon { font-size: 35px; }
+.feature h3 { margin: 7px 0 4px; }
+.feature p { font-size: 13px; color: #668098; margin: 0; }
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 38px 0 16px;
+}
+.section-heading h2 { margin: 0; font-size: 25px; }
+
+.level-preview {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.level-number {
+  background: #fff0bd;
+  color: #a46b00;
+  border-radius: 15px;
+  padding: 14px;
+  font-size: 24px;
+  font-weight: 900;
+}
+.level-preview p { margin: 4px 0 0; color: #6c8498; font-size: 14px; }
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.level-card {
+  background: white;
+  border: 2px solid #d7edff;
+  border-radius: 19px;
+  padding: 18px 12px;
+  text-align: center;
+  transition: .2s;
+}
+.level-card:not(:disabled):hover {
+  transform: translateY(-4px);
+  border-color: var(--blue);
+}
+.level-card:disabled { opacity: .55; cursor: not-allowed; }
+.level-card .number { font-size: 25px; font-weight: 900; color: var(--dark-blue); }
+.level-card .level-name { font-size: 13px; font-weight: 800; margin-top: 5px; }
+.level-card .status { font-size: 11px; color: #7990a3; margin-top: 5px; }
+
+.scenario {
+  background: white;
+  border-radius: 25px;
+  padding: 30px;
+  margin-top: 20px;
+  box-shadow: 0 8px 25px #397da515;
+}
+.scenario-icon { font-size: 55px; }
+.scenario h2 { color: var(--dark-blue); }
+.scenario p { line-height: 1.8; }
+.info-box {
+  background: #eaf6ff;
+  padding: 18px;
+  border-radius: 15px;
+  margin: 20px 0;
+}
+.back-btn {
+  border: 0;
+  background: #dcefff;
+  color: #1768b2;
+  padding: 11px 17px;
+  border-radius: 12px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+footer { text-align: center; color: #6b879d; font-size: 13px; padding: 20px; }
+
+@media(max-width:700px) {
+  .hero { grid-template-columns: 1fr; text-align: center; padding: 30px 22px; }
+  .hero p { margin-left: auto; margin-right: auto; }
+  .food-art { width: 210px; font-size: 65px; }
+  .features { grid-template-columns: 1fr; }
+  .level-grid { grid-template-columns: repeat(2,1fr); }
+  .secondary-btn { margin: 12px 0 0; }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🥗 NUTRI<span>PLATE</span></div>
+  <div class="header-tag">⭐ YOUR NUTRITION ADVENTURE</div>
+</header>
+
+<main>
+
+<section id="home" class="screen active">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">THE ULTIMATE FOOD CHALLENGE</span>
+      <h1>BUILD THE<br>NUTRI-PLATE!</h1>
+      <p>Pick your foods, build balanced plates and discover the power of good nutrition. Are you ready for the challenge?</p>
+      <button class="primary-btn" onclick="showLevels()">START PLAYING →</button>
+      <button class="secondary-btn" onclick="showLevels()">Explore levels</button>
+    </div>
+    <div class="food-art" aria-label="Illustrated healthy foods">
+      🥦 🥕
+      <span class="food-small one">🍓</span>
+      <span class="food-small two">🥑</span>
+      <span class="food-small three">🥛</span>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">🍽️</div>
+      <h3>Build Your Plate</h3>
+      <p>Choose foods from different food groups.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📊</div>
+      <h3>Nutri-Meter</h3>
+      <p>Check how balanced your plate is.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🏆</div>
+      <h3>Earn Rewards</h3>
+      <p>Complete challenges and unlock levels.</p>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2>🌟 Your adventure awaits!</h2>
+    <span>20 exciting challenges</span>
+  </div>
+  <div class="level-preview">
+    <div class="level-number">01</div>
+    <div>
+      <strong>First challenge: The Malnourished Teenager</strong>
+      <p>Learn to create a balanced, nutrient-rich meal.</p>
+    </div>
+  </div>
+</section>
+
+<section id="levels" class="screen">
+  <button class="back-btn" onclick="showHome()">← Home</button>
+  <h1>Choose Your Challenge! 🏆</h1>
+  <p>Complete each challenge to unlock the next one.</p>
+  <div class="level-grid" id="levelGrid"></div>
+</section>
+
+<section id="scenario" class="screen">
+  <button class="back-btn" onclick="showLevels()">← Back to levels</button>
+  <div class="scenario">
+    <span class="eyebrow" style="background:#e4f5ff;color:#1768b2;border:0">LEVEL 01 • BEGINNER</span>
+    <div class="scenario-icon">🥗</div>
+    <h2 id="scenarioTitle">The Malnourished Teenager</h2>
+    <p id="scenarioDescription">A teenager has an inadequate diet and needs a balanced, nutrient-rich meal to support normal growth and development.</p>
+    <div class="info-box">
+      <strong>🎯 YOUR MISSION</strong>
+      <p>Build a balanced plate with vegetables, proteins, dairy, carbohydrates and healthy fats. Make thoughtful food choices and learn what each food group contributes.</p>
+    </div>
+    <button class="primary-btn" onclick="alert('The plate builder is our next development stage!')">LET'S BUILD THE PLATE →</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  BUILD THE NUTRI-PLATE • Learn • Build • Balance • Grow
+</footer>
+
+<script>
+const levelNames = [
+ "Malnourished Teenager",
+ "Growing Teenager",
+ "Low Iron Intake",
+ "Low Calcium Intake",
+ "Low Energy Intake",
+ "Teenage Athlete",
+ "Vegetarian Teenager",
+ "Poor Dietary Variety",
+ "Low Fibre Intake",
+ "Hydration Challenge",
+ "Lactose Intolerance",
+ "Nut Allergy",
+ "Limited Food Availability",
+ "Processed Food Challenge",
+ "Multiple Nutritional Gaps",
+ "Endurance Athlete",
+ "Vegan Teenager",
+ "Budget Meal Challenge",
+ "Limited Food Choices",
+ "Ultimate Nutrition Challenge"
+];
+
+function showScreen(id) {
+ document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function showHome() { showScreen('home'); }
+function showLevels() { showScreen('levels'); }
+
+function openLevel(number) {
+ if(number !== 1) return;
+ showScreen('scenario');
+}
+
+const grid = document.getElementById('levelGrid');
+levelNames.forEach((name,index) => {
+ const number = index + 1;
+ const card = document.createElement('button');
+ card.className = 'level-card';
+ card.disabled = number !== 1;
+ card.innerHTML = `
+  <div class="number">${String(number).padStart(2,'0')}</div>
+  <div class="level-name">${name}</div>
+  <div class="status">${number === 1 ? '▶ PLAY NOW' : '🔒 LOCKED'}</div>
+ `;
+ card.onclick = () => openLevel(number);
+ grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>
+
