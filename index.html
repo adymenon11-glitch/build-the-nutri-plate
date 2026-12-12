@@ -1,264 +1,300 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build the Nutri-Plate</title>
+<title>Nutri-Plate | Build Your Balance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --blue:#2477d4;
-  --dark:#164b88;
-  --light:#eaf5ff;
-  --green:#25a56a;
-  --yellow:#ffd45c;
-  --red:#e66b62;
-  --ink:#193653;
+  --bg:#101014;
+  --panel:#1b1a24;
+  --panel2:#242130;
+  --purple:#8274e8;
+  --purple2:#b8acff;
+  --text:#f8f7ff;
+  --muted:#a6a2b5;
+  --green:#69d6a1;
+  --red:#ff7185;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--ink);
-  background:linear-gradient(135deg,#d8edff,#eff8ff);
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Nunito',sans-serif;
+  min-height:100vh;
 }
-button{font:inherit;cursor:pointer}
-header{
-  background:var(--blue);
-  color:white;
-  padding:18px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  box-shadow:0 4px 12px #164b8830;
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--purple2);outline-offset:3px}
+.hidden{display:none!important}
+.screen{min-height:100vh}
+.container{width:min(1150px,92%);margin:auto}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0;border-bottom:1px solid #ffffff12;
 }
-.logo{font-size:25px;font-weight:900}
-.logo span{color:#ffe27b}
-.header-note{font-size:13px;opacity:.9}
-main{max-width:1150px;margin:auto;padding:24px 16px 50px}
-.screen{display:none}
-.screen.active{display:block}
-.panel{
-  background:white;
-  border-radius:22px;
-  padding:24px;
-  box-shadow:0 7px 25px #164b8815;
-  margin-bottom:18px;
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:900}
+.brand-icon{
+  width:42px;height:42px;border-radius:14px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#8274e8,#51449f);
+  box-shadow:0 0 25px #8274e855;font-size:23px;
 }
+.brand span{color:var(--purple2)}
+.small-label{color:var(--muted);font-size:12px;letter-spacing:2px;font-weight:900}
+.btn{
+  border:0;border-radius:14px;padding:13px 22px;
+  font-weight:900;font-size:14px;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn-primary{background:linear-gradient(135deg,#9588ff,#6859ca);color:white;box-shadow:0 8px 25px #8274e833}
+.btn-secondary{background:#ffffff12;color:white;border:1px solid #ffffff18}
+.btn-danger{background:#ff718522;color:#ff9cab;border:1px solid #ff718544}
 .hero{
-  text-align:center;
-  padding:38px 22px;
-  background:linear-gradient(135deg,#fff,#e7f4ff);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:35px;
+  align-items:center;padding:75px 0 55px;
 }
-.hero h1{font-size:clamp(32px,6vw,54px);margin:8px 0;color:var(--dark)}
-.hero p{max-width:650px;margin:12px auto 22px;line-height:1.6}
-.plate-art{font-size:76px;margin:12px}
-.primary,.secondary,.small-btn{
-  border:0;border-radius:12px;padding:13px 21px;font-weight:800;
+.hero h1{font-size:clamp(43px,7vw,76px);line-height:1.02;margin:15px 0;font-weight:900;letter-spacing:-2px}
+.hero h1 span{color:var(--purple2)}
+.hero p{color:var(--muted);font-size:17px;max-width:550px;line-height:1.7}
+.hero-art{
+  min-height:310px;border-radius:35px;display:grid;place-items:center;
+  background:radial-gradient(circle at center,#6555b855,transparent 65%),#1a1824;
+  border:1px solid #ffffff12;position:relative;overflow:hidden;
 }
-.primary{background:var(--blue);color:white}
-.primary:hover{background:var(--dark)}
-.secondary{background:#e7f2ff;color:var(--dark)}
-.small-btn{padding:9px 13px;background:#e7f2ff;color:var(--dark);font-size:13px}
-button:disabled{opacity:.45;cursor:not-allowed}
-.section-title{margin:0 0 8px;color:var(--dark)}
-.muted{color:#62788c;line-height:1.5}
-.level-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:12px;margin-top:20px
+.hero-plate{
+  width:235px;height:235px;border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#f4f1ff 67%,#b7aaff 69%,#7566cf 75%,#342d58 79%);
+  box-shadow:0 0 55px #9382ff77,0 20px 40px #0008;
+  display:grid;place-items:center;font-size:45px;
+  transform:rotate(-8deg);
 }
+.hero-food{position:absolute;bottom:24px;right:28px;font-size:38px}
+.hero-tag{
+  position:absolute;top:24px;left:24px;background:#ffffff12;
+  border:1px solid #ffffff20;border-radius:12px;padding:9px 13px;
+  color:var(--purple2);font-size:12px;font-weight:900;
+}
+.section-title{font-size:25px;font-weight:900;margin:0 0 8px}
+.section-sub{color:var(--muted);margin:0 0 25px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:15px 0 55px}
+.feature{
+  background:var(--panel);border:1px solid #ffffff10;border-radius:20px;padding:22px;
+}
+.feature-icon{font-size:26px;margin-bottom:12px}
+.feature h3{margin:0 0 6px;font-size:16px}
+.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.level-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:35px 0 18px}
+.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;padding-bottom:60px}
 .level-card{
-  border:2px solid #dceafa;background:#f8fbff;border-radius:15px;
-  padding:16px 10px;text-align:center;color:var(--ink);
+  background:linear-gradient(145deg,#242130,#191820);
+  border:1px solid #ffffff12;border-radius:18px;padding:18px 14px;
+  text-align:left;color:white;min-height:135px;transition:.2s;
 }
-.level-card strong{display:block;font-size:19px;margin-bottom:6px}
-.level-card small{color:#647b90}
-.level-card.unlocked{border-color:#8fc4f6}
-.level-card.completed{background:#e9fff3;border-color:#64c994}
-.level-card.locked{opacity:.45;cursor:not-allowed}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.tag{
-  display:inline-block;border-radius:30px;padding:6px 11px;
-  background:#e7f2ff;color:var(--dark);font-size:12px;font-weight:800;
+.level-card:not(:disabled):hover{transform:translateY(-4px);border-color:var(--purple)}
+.level-card:disabled{opacity:.4;cursor:not-allowed}
+.level-card.done{border-color:#69d6a166}
+.level-number{font-size:11px;color:var(--purple2);font-weight:900;letter-spacing:1px}
+.level-card h3{font-size:15px;margin:9px 0 5px}
+.level-card p{font-size:11px;color:var(--muted);margin:0}
+.level-stars{color:#ffcf70;margin-top:10px;font-size:13px}
+.footer{text-align:center;color:#777386;font-size:12px;padding:20px;border-top:1px solid #ffffff10}
+
+/* GAME */
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.game-layout{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;padding:10px 0 45px}
+.panel{
+  background:var(--panel);border:1px solid #ffffff12;
+  border-radius:23px;padding:22px;
 }
-.case-box{
-  background:#fff8e5;border-left:6px solid var(--yellow);
-  border-radius:13px;padding:17px;margin:16px 0;line-height:1.6
+.panel h2{margin:0 0 7px;font-size:21px}
+.panel-description{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 18px}
+.case-tag{
+  display:inline-block;background:#8274e822;color:var(--purple2);
+  padding:6px 10px;border-radius:9px;font-size:11px;font-weight:900;
+  letter-spacing:1px;margin-bottom:12px;
 }
-.case-box h3{margin:0 0 7px}
-.target-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.case-box{background:#ffffff08;border:1px solid #ffffff10;padding:15px;border-radius:15px;margin-bottom:16px}
+.case-box p{color:#e2def2;font-size:14px;line-height:1.65;margin:0}
+.target-list{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
 .target{
-  background:#e8f7ef;color:#176b43;padding:8px 12px;
-  border-radius:30px;font-weight:800;font-size:13px;
+  font-size:11px;font-weight:900;background:#8274e822;
+  color:var(--purple2);padding:7px 10px;border-radius:9px;
 }
-.game-layout{
-  display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.stat{background:#ffffff08;border-radius:13px;padding:12px}
+.stat small{color:var(--muted);display:block;font-size:11px}
+.stat strong{font-size:20px}
+.food-groups{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.group-btn{
+  border:1px solid #ffffff18;background:#ffffff08;color:#aaa5bb;
+  padding:8px 12px;border-radius:10px;font-weight:800;font-size:12px;
 }
-.food-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px
-}
+.group-btn.active{background:#8274e833;color:white;border-color:var(--purple)}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .food-card{
-  background:#f6faff;border:2px solid #dfebf7;border-radius:14px;
-  padding:12px 8px;text-align:center;color:var(--ink);
-  min-width:0;
+  background:#ffffff08;border:1px solid #ffffff10;color:white;
+  border-radius:14px;padding:12px 7px;min-height:105px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;transition:.18s;position:relative;
 }
-.food-card:hover{border-color:#72b5f1;transform:translateY(-1px)}
-.food-card.selected{border-color:var(--green);background:#eafff2}
-.food-icon{font-size:32px;display:block;margin-bottom:5px}
-.food-name{font-weight:800;font-size:14px}
-.food-info{font-size:11px;color:#62788c;margin-top:4px}
-.food-cost{font-size:11px;color:#176b43;font-weight:800;margin-top:5px}
-.plate-wrap{text-align:center}
+.food-card:hover{border-color:var(--purple);background:#8274e81b}
+.food-card.selected{border-color:var(--green);background:#69d6a119}
+.food-card .emoji{font-size:29px}
+.food-card strong{font-size:12px;text-align:center}
+.food-card small{font-size:10px;color:var(--muted)}
+.food-card .tick{position:absolute;top:5px;right:7px;color:var(--green);font-weight:900}
+.plate-wrap{
+  min-height:315px;display:grid;place-items:center;
+  background:radial-gradient(circle,#8274e82b,transparent 68%);
+  margin:5px 0 15px;
+}
 .plate{
-  width:min(100%,330px);aspect-ratio:1;margin:15px auto;
-  border-radius:50%;border:13px solid #d9e4ee;
-  background:radial-gradient(circle,#fff 0 66%,#f1f7fc 67% 100%);
-  box-shadow:inset 0 0 0 4px #edf3f8,0 8px 18px #19365320;
-  display:flex;align-items:center;justify-content:center;
-  flex-wrap:wrap;align-content:center;gap:8px;padding:24px;
+  width:min(290px,75vw);height:min(290px,75vw);border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#faf9ff 72%,#d8d0ff 73%,#a99bff 77%,#51448e 81%,#28233e 84%);
+  box-shadow:0 0 45px #9a89ff55,0 18px 35px #0009;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  align-content:center;gap:8px;padding:36px;position:relative;
 }
-.plate-food{
-  width:62px;height:62px;border-radius:50%;background:#fff;
-  box-shadow:0 2px 7px #19365320;display:flex;
-  align-items:center;justify-content:center;font-size:32px;
+.plate:after{
+  content:"";position:absolute;inset:18px;border-radius:50%;
+  border:1px solid #b8acff55;pointer-events:none;
 }
-.empty-plate{color:#9aabba;font-size:14px;line-height:1.5}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.stat{background:#f1f7fd;border-radius:12px;padding:11px;text-align:center}
-.stat strong{display:block;font-size:19px;color:var(--dark)}
-.stat span{font-size:11px;color:#62788c}
-.meter-row{margin:13px 0}
-.meter-label{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:5px}
-.meter-bg{height:12px;background:#e8eef4;border-radius:20px;overflow:hidden}
-.meter-fill{height:100%;width:0;background:var(--green);border-radius:20px;transition:width .25s}
-.meter-fill.missing{background:#e6b94d}
-.feedback{
-  background:#f0f7ff;border-radius:13px;padding:14px;
-  line-height:1.5;margin-top:14px;font-size:14px
+.plate-item{
+  width:55px;height:55px;border-radius:50%;
+  background:#f0edfa;box-shadow:0 3px 8px #0002;
+  display:grid;place-items:center;font-size:30px;
+  animation:pop .25s ease;
 }
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.result{text-align:center;padding:35px 20px}
-.result .big{font-size:64px}
-.result h2{color:var(--dark);font-size:30px}
-.lesson{
-  background:#eaf7ff;border-radius:13px;padding:15px;
-  line-height:1.6;text-align:left;margin:18px auto;max-width:650px
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.plate-empty{color:#9992aa;font-size:12px;text-align:center;max-width:130px;line-height:1.5}
+.meter{margin:13px 0}
+.meter-head{display:flex;justify-content:space-between;font-size:12px;font-weight:900;margin-bottom:6px}
+.meter-track{height:10px;background:#ffffff12;border-radius:20px;overflow:hidden}
+.meter-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#7565d4,#b9acff);transition:width .3s}
+.meter-fill.good{background:linear-gradient(90deg,#40bd89,#8be6b7)}
+.meter-fill.low{background:linear-gradient(90deg,#e5a34d,#ffcf70)}
+.plate-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.plate-actions .btn{flex:1}
+.feedback{padding:12px;border-radius:12px;font-size:13px;line-height:1.5;margin-top:13px}
+.feedback.good{background:#69d6a119;color:#91e9bb;border:1px solid #69d6a144}
+.feedback.bad{background:#ff718519;color:#ff9cab;border:1px solid #ff718544}
+.progress-line{height:7px;background:#ffffff12;border-radius:10px;overflow:hidden;flex:1}
+.progress-line div{height:100%;background:var(--purple);transition:.3s}
+.game-progress{display:flex;align-items:center;gap:12px;min-width:150px}
+.game-progress small{color:var(--muted);font-size:11px;white-space:nowrap}
+.result-card{
+  max-width:620px;margin:70px auto;background:var(--panel);
+  border:1px solid #ffffff15;border-radius:28px;padding:40px;text-align:center;
 }
-footer{text-align:center;color:#6c8195;font-size:12px;padding:15px}
-@media(max-width:760px){
- .game-layout{grid-template-columns:1fr}
- .panel{padding:17px}
- .food-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.result-icon{font-size:65px}
+.result-card h1{font-size:38px;margin:12px 0}
+.result-card p{color:var(--muted);line-height:1.6}
+.result-stars{font-size:35px;color:#ffcf70;letter-spacing:6px;margin:15px}
+.result-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr;padding:45px 0 30px}
+  .hero-art{min-height:260px}
+  .level-grid{grid-template-columns:repeat(3,1fr)}
+  .game-layout{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .feature-grid{grid-template-columns:1fr}
+  .level-grid{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:48px}
+  .panel{padding:16px}
+  .food-grid{grid-template-columns:repeat(3,1fr)}
+  .game-top{flex-wrap:wrap}
+  .result-card{padding:25px;margin:35px auto}
 }
 </style>
 </head>
+
 <body>
-
-<header>
-  <div class="logo">🥗 Build the <span>Nutri-Plate</span></div>
-  <div class="header-note">A Grade 9 Nutrition Learning Game</div>
-</header>
-
-<main>
-
 <!-- HOME -->
-<section id="home" class="screen active">
-  <div class="panel hero">
-    <div class="plate-art">🍽️</div>
-    <h1>Build the Nutri-Plate!</h1>
-    <p>
-      Take on 20 nutrition case studies. Choose foods, meet vitamin and
-      mineral targets, and build a balanced plate. Learn the science
-      behind the food you eat!
-    </p>
-    <button class="primary" onclick="showLevels()">Start the game</button>
-  </div>
-  <div class="panel">
-    <h2 class="section-title">How to play</h2>
-    <p class="muted">
-      1. Read the student's case study.<br>
-      2. Check the required vitamins and minerals.<br>
-      3. Select foods that provide those nutrients.<br>
-      4. Stay within the food and budget limits.<br>
-      5. Check your plate and earn stars!
-    </p>
-    <p class="muted">
-      This game teaches basic nutrition. Its fictional cases are for
-      learning and are not medical diagnoses or personal diet plans.
-    </p>
-  </div>
-</section>
+<section id="homeScreen" class="screen">
+  <div class="container">
+    <header class="topbar">
+      <div class="brand"><div class="brand-icon">🥗</div> NUTRI<span>PLATE</span></div>
+      <div class="small-label">LEARN · BUILD · BALANCE</div>
+    </header>
 
-<!-- LEVEL SELECT -->
-<section id="levels" class="screen">
-  <div class="panel">
-    <div class="topline">
+    <div class="hero">
       <div>
-        <h2 class="section-title">Choose a level</h2>
-        <p class="muted">Complete levels to unlock the next challenges.</p>
+        <div class="small-label">YOUR NUTRITION ADVENTURE STARTS HERE</div>
+        <h1>Build your<br><span>perfect plate.</span></h1>
+        <p>Take on nutrition challenges, discover essential vitamins and minerals, and build balanced plates to complete all 20 levels.</p>
+        <button class="btn btn-primary" onclick="showLevels()">START PLAYING ↗</button>
       </div>
-      <button class="small-btn" onclick="showHome()">← Home</button>
+      <div class="hero-art">
+        <div class="hero-tag">NUTRITION CHALLENGE</div>
+        <div class="hero-plate">🥦 🥕 🍅</div>
+        <div class="hero-food">🍎 🥛</div>
+      </div>
     </div>
-    <div id="levelGrid" class="level-grid"></div>
+
+    <div class="feature-grid">
+      <div class="feature"><div class="feature-icon">🧠</div><h3>Learn nutrition</h3><p>Understand vitamins, minerals, proteins and their functions.</p></div>
+      <div class="feature"><div class="feature-icon">🍽️</div><h3>Build your plate</h3><p>Choose foods and watch them appear on your plate.</p></div>
+      <div class="feature"><div class="feature-icon">🏆</div><h3>Beat 20 levels</h3><p>Complete specific nutrition cases and unlock new challenges.</p></div>
+    </div>
+
+    <div id="levelsSection">
+      <div class="level-heading">
+        <div><h2 class="section-title">Choose your challenge</h2><p class="section-sub">Complete a level to unlock the next one.</p></div>
+        <div class="small-label" id="homeProgress">0 / 20 COMPLETED</div>
+      </div>
+      <div class="level-grid" id="levelGrid"></div>
+    </div>
   </div>
+  <footer class="footer">NUTRIPLATE · A GRADE 9 NUTRITION LEARNING GAME</footer>
 </section>
 
 <!-- GAME -->
-<section id="game" class="screen">
-  <div class="panel">
-    <div class="topline">
-      <div>
-        <span id="stageTag" class="tag">STAGE 1</span>
-        <h2 id="levelTitle" class="section-title" style="margin-top:9px">Level 1</h2>
-      </div>
-      <button class="small-btn" onclick="showLevels()">← Levels</button>
-    </div>
-    <div class="case-box">
-      <h3>📘 Case study</h3>
-      <div id="caseText"></div>
-    </div>
-    <strong>🎯 Your nutrient targets</strong>
-    <div id="targetList" class="target-list"></div>
-    <p id="levelInstruction" class="muted"></p>
-  </div>
+<section id="gameScreen" class="screen hidden">
+  <div class="container">
+    <header class="game-top">
+      <button class="btn btn-secondary" onclick="goHome()">← EXIT</button>
+      <div class="brand"><div class="brand-icon">🥗</div> NUTRI<span>PLATE</span></div>
+      <div class="game-progress"><small id="progressText">LEVEL 1 / 20</small><div class="progress-line"><div id="progressFill" style="width:5%"></div></div></div>
+    </header>
 
-  <div class="game-layout">
-    <div class="panel">
-      <div class="topline">
-        <h2 class="section-title">Choose your foods</h2>
-        <span class="tag" id="foodLimit">0 / 5 foods</span>
-      </div>
-      <p class="muted">Select a food to add it to your plate. Select it again to remove it.</p>
-      <div id="foodGrid" class="food-grid"></div>
-    </div>
-
-    <div>
-      <div class="panel plate-wrap">
-        <h2 class="section-title">Your Nutri-Plate</h2>
-        <div class="plate" id="plate">
-          <div class="empty-plate">Choose foods<br>to fill your plate!</div>
-        </div>
+    <div class="game-layout">
+      <div class="panel">
+        <div class="case-tag" id="stageTag">STAGE 01 · FOUNDATIONS</div>
+        <h2 id="levelTitle">The Iron Challenge</h2>
+        <p class="panel-description">Read the case carefully. Select foods that provide the required nutrients.</p>
+        <div class="case-box"><p id="caseText"></p></div>
+        <div class="small-label">YOUR NUTRIENT TARGETS</div>
+        <div class="target-list" id="targetList"></div>
         <div class="stats">
-          <div class="stat"><strong id="foodCount">0</strong><span>Foods selected</span></div>
-          <div class="stat"><strong id="budgetCount">0</strong><span>Budget used</span></div>
-          <div class="stat"><strong id="groupsCount">0</strong><span>Food groups</span></div>
+          <div class="stat"><small>FOOD BUDGET</small><strong id="budgetText">12 pts</strong></div>
+          <div class="stat"><small>FOODS SELECTED</small><strong id="countText">0 / 6</strong></div>
         </div>
-        <div class="actions" style="justify-content:center">
-          <button class="secondary" onclick="clearPlate()">Clear plate</button>
-          <button class="primary" onclick="checkPlate()">Check my plate</button>
-        </div>
+        <div class="small-label">CHOOSE A FOOD GROUP</div>
+        <div class="food-groups" id="groupButtons"></div>
+        <div class="food-grid" id="foodGrid"></div>
       </div>
 
       <div class="panel">
-        <h2 class="section-title">📊 Nutri-Meter</h2>
-        <p class="muted">The bars show whether your selected foods provide each target nutrient.</p>
+        <h2>Your Nutri-Plate</h2>
+        <p class="panel-description">Your selected foods will appear inside this plate.</p>
+        <div class="plate-wrap">
+          <div class="plate" id="plate">
+            <div class="plate-empty">Choose foods from the left to build your plate.</div>
+          </div>
+        </div>
+        <div class="small-label">NUTRI-METER</div>
         <div id="meters"></div>
-        <div id="feedback" class="feedback">
-          Select foods to see your nutrient progress.
+        <div id="feedback" class="feedback hidden"></div>
+        <div class="plate-actions">
+          <button class="btn btn-secondary" onclick="clearPlate()">CLEAR PLATE</button>
+          <button class="btn btn-primary" onclick="checkPlate()">CHECK PLATE ✓</button>
         </div>
       </div>
     </div>
@@ -266,340 +302,331 @@ footer{text-align:center;color:#6c8195;font-size:12px;padding:15px}
 </section>
 
 <!-- RESULT -->
-<section id="result" class="screen">
-  <div class="panel result">
-    <div class="big" id="resultIcon">⭐</div>
-    <h2 id="resultTitle">Level complete!</h2>
-    <p id="resultText" class="muted"></p>
-    <div class="lesson">
-      <strong>🧠 What you learned</strong>
-      <p id="lessonText"></p>
-    </div>
-    <div class="actions" style="justify-content:center">
-      <button class="secondary" onclick="showLevels()">Level selection</button>
-      <button class="primary" id="nextButton" onclick="nextLevel()">Next level →</button>
+<section id="resultScreen" class="screen hidden">
+  <div class="container">
+    <div class="result-card">
+      <div class="result-icon" id="resultIcon">🏆</div>
+      <div class="small-label">CHALLENGE COMPLETE</div>
+      <h1 id="resultTitle">Level completed!</h1>
+      <div class="result-stars" id="resultStars">★★★</div>
+      <p id="resultMessage"></p>
+      <div class="result-buttons">
+        <button class="btn btn-secondary" onclick="goHome()">LEVELS</button>
+        <button class="btn btn-primary" id="nextButton" onclick="nextLevel()">NEXT LEVEL →</button>
+      </div>
     </div>
   </div>
 </section>
 
-</main>
-<footer>Build the Nutri-Plate • Grade 9 ICSE • Learn about nutrition through play</footer>
-
 <script>
-/* FOOD DATABASE
-   Nutrient tags are simplified for this educational game.
-*/
-const foods = [
- {id:"spinach",name:"Spinach",icon:"🥬",group:"Vegetables",cost:2,n:["Iron","Vitamin A","Folate","Vitamin K","Magnesium"]},
- {id:"carrot",name:"Carrot",icon:"🥕",group:"Vegetables",cost:2,n:["Vitamin A"]},
- {id:"broccoli",name:"Broccoli",icon:"🥦",group:"Vegetables",cost:3,n:["Vitamin C","Vitamin K","Folate"]},
- {id:"tomato",name:"Tomato",icon:"🍅",group:"Vegetables",cost:2,n:["Vitamin C","Potassium"]},
- {id:"sweetpotato",name:"Sweet potato",icon:"🍠",group:"Vegetables",cost:3,n:["Vitamin A","Potassium"]},
- {id:"capsicum",name:"Capsicum",icon:"🫑",group:"Vegetables",cost:2,n:["Vitamin C"]},
- {id:"potato",name:"Potato",icon:"🥔",group:"Vegetables",cost:2,n:["Potassium","Vitamin C"]},
- {id:"banana",name:"Banana",icon:"🍌",group:"Fruit",cost:2,n:["Potassium","Vitamin B6"]},
- {id:"guava",name:"Guava",icon:"🍈",group:"Fruit",cost:3,n:["Vitamin C","Folate"]},
- {id:"orange",name:"Orange",icon:"🍊",group:"Fruit",cost:3,n:["Vitamin C","Folate"]},
- {id:"papaya",name:"Papaya",icon:"🍈",group:"Fruit",cost:3,n:["Vitamin A","Vitamin C","Folate"]},
- {id:"lentils",name:"Lentils / Dal",icon:"🥣",group:"Protein",cost:3,n:["Iron","Protein","Folate","Magnesium","Zinc","Vitamin B1"]},
- {id:"chickpeas",name:"Chickpeas",icon:"🫘",group:"Protein",cost:3,n:["Iron","Protein","Folate","Magnesium","Zinc"]},
- {id:"beans",name:"Kidney beans",icon:"🫘",group:"Protein",cost:3,n:["Iron","Protein","Potassium","Magnesium","Zinc"]},
- {id:"egg",name:"Egg",icon:"🥚",group:"Protein",cost:3,n:["Protein","Vitamin B12","Vitamin D","Zinc","Iodine"]},
- {id:"fish",name:"Fish",icon:"🐟",group:"Protein",cost:5,n:["Protein","Vitamin B12","Vitamin D","Omega-3","Iodine","Zinc"]},
- {id:"chicken",name:"Chicken",icon:"🍗",group:"Protein",cost:5,n:["Protein","Vitamin B12","Zinc","Iron"]},
- {id:"milk",name:"Milk",icon:"🥛",group:"Dairy",cost:3,n:["Calcium","Protein","Vitamin B12","Iodine"]},
- {id:"curd",name:"Curd",icon:"🥣",group:"Dairy",cost:3,n:["Calcium","Protein","Vitamin B12","Iodine"]},
- {id:"paneer",name:"Paneer",icon:"🧀",group:"Dairy",cost:4,n:["Calcium","Protein","Vitamin B12"]},
- {id:"fortifiedmilk",name:"Fortified milk",icon:"🥛",group:"Dairy",cost:4,n:["Calcium","Vitamin D","Vitamin B12","Protein"]},
- {id:"oats",name:"Oats",icon:"🥣",group:"Grains",cost:3,n:["Vitamin B1","Magnesium","Iron","Zinc"]},
- {id:"wholewheat",name:"Whole-wheat roti",icon:"🫓",group:"Grains",cost:2,n:["Vitamin B1","Magnesium","Iron","Zinc"]},
- {id:"rice",name:"Brown rice",icon:"🍚",group:"Grains",cost:3,n:["Vitamin B1","Magnesium"]},
- {id:"almonds",name:"Almonds",icon:"🌰",group:"Nuts & Seeds",cost:4,n:["Vitamin E","Magnesium","Zinc","Protein"]},
- {id:"pumpkin",name:"Pumpkin seeds",icon:"🌻",group:"Nuts & Seeds",cost:4,n:["Magnesium","Zinc","Iron","Protein"]},
- {id:"walnuts",name:"Walnuts",icon:"🌰",group:"Nuts & Seeds",cost:4,n:["Omega-3","Magnesium"]},
- {id:"flax",name:"Flax seeds",icon:"🌱",group:"Nuts & Seeds",cost:3,n:["Omega-3","Magnesium"]},
- {id:"sunflower",name:"Sunflower seeds",icon:"🌻",group:"Nuts & Seeds",cost:3,n:["Vitamin E","Magnesium"]},
- {id:"iodinesalt",name:"Iodised salt*",icon:"🧂",group:"Other",cost:1,n:["Iodine"]},
- {id:"fortifiedsoy",name:"Fortified soy milk",icon:"🧃",group:"Dairy alternatives",cost:4,n:["Calcium","Vitamin D","Vitamin B12","Protein"]}
+const levels = [
+{
+title:"The Iron Challenge",stage:"FOUNDATIONS",
+case:"A student has a diet that contains very little iron. Build a plate containing iron-rich foods. Include vitamin C to help the body absorb non-haem iron from plant foods.",
+targets:["Iron","Vitamin C"],budget:12,
+foods:["spinach","lentils","guava","orange","chickpeas","tomato"]
+},
+{
+title:"Strong Bones",stage:"FOUNDATIONS",
+case:"A growing teenager needs nutrients for healthy bones and teeth. Build a plate that supplies calcium and vitamin D, which helps the body absorb calcium.",
+targets:["Calcium","Vitamin D"],budget:13,
+foods:["milk","curd","paneer","fortifiedMilk","egg","mushroom"]
+},
+{
+title:"The Vision Mission",stage:"FOUNDATIONS",
+case:"Vitamin A is important for normal vision, especially in dim light. Build a plate with vitamin A-rich foods and include a source of healthy fat to support its absorption.",
+targets:["Vitamin A","Healthy Fats"],budget:12,
+foods:["carrot","sweetPotato","spinach","egg","almonds","milk"]
+},
+{
+title:"The Immunity Plate",stage:"FOUNDATIONS",
+case:"A student needs a varied diet containing vitamin C and zinc. Both nutrients support the normal functioning of the immune system.",
+targets:["Vitamin C","Zinc"],budget:13,
+foods:["guava","orange","capsicum","pumpkinSeeds","chickpeas","curd"]
+},
+{
+title:"The Vegetarian Challenge",stage:"FOUNDATIONS",
+case:"A vegetarian student needs sources of iron and vitamin B12. Plant foods can provide iron, while fortified foods and dairy products can provide vitamin B12.",
+targets:["Iron","Vitamin B12"],budget:14,
+foods:["lentils","spinach","fortifiedMilk","milk","paneer","chickpeas"]
+},
+{
+title:"Energy Release",stage:"NUTRIENT MASTERY",
+case:"The body uses vitamin B1 (thiamine) to help release energy from food. Magnesium also supports many enzyme reactions. Build a suitable plate.",
+targets:["Vitamin B1","Magnesium"],budget:13,
+foods:["oats","brownRice","almonds","pumpkinSeeds","lentils","banana"]
+},
+{
+title:"Dairy-Free Calcium",stage:"NUTRIENT MASTERY",
+case:"A student avoids dairy products and needs alternative calcium sources. Include calcium-rich non-dairy foods and vitamin D sources.",
+targets:["Calcium","Vitamin D"],budget:14,
+foods:["fortifiedSoy","spinach","almonds","tofu","mushroom","fortifiedMilk"]
+},
+{
+title:"The Zinc and Magnesium Mission",stage:"NUTRIENT MASTERY",
+case:"A student needs a diet containing zinc for growth and tissue repair, along with magnesium for muscle and nerve function.",
+targets:["Zinc","Magnesium"],budget:13,
+foods:["pumpkinSeeds","chickpeas","almonds","oats","beans","brownRice"]
+},
+{
+title:"Healthy Cell Growth",stage:"NUTRIENT MASTERY",
+case:"Folate is needed for the formation of new cells. Vitamin K plays an important role in normal blood clotting. Select foods that supply both.",
+targets:["Folate","Vitamin K"],budget:12,
+foods:["spinach","broccoli","lentils","beans","peas","capsicum"]
+},
+{
+title:"The Omega-3 Challenge",stage:"NUTRIENT MASTERY",
+case:"Omega-3 fatty acids are important components of cell membranes. Build a plate with suitable sources of omega-3 fats.",
+targets:["Omega-3","Healthy Fats"],budget:14,
+foods:["fish","walnuts","flaxSeeds","chiaSeeds","oats","broccoli"]
+},
+{
+title:"Potassium Power",stage:"ADVANCED CHALLENGES",
+case:"Potassium helps maintain fluid balance and supports normal muscle and nerve function. Include potassium-rich foods and a source of vitamin C.",
+targets:["Potassium","Vitamin C"],budget:13,
+foods:["banana","potato","spinach","orange","guava","tomato"]
+},
+{
+title:"Protein Builder",stage:"ADVANCED CHALLENGES",
+case:"A student needs a balanced meal with protein for growth and tissue repair. Include a variety of protein sources and foods that provide vitamin B12.",
+targets:["Protein","Vitamin B12"],budget:14,
+foods:["egg","fish","milk","paneer","lentils","fortifiedMilk"]
+},
+{
+title:"The Antioxidant Plate",stage:"ADVANCED CHALLENGES",
+case:"Vitamin E acts as an antioxidant, helping protect cells from damage. Vitamin C also acts as an antioxidant. Select foods containing both.",
+targets:["Vitamin E","Vitamin C"],budget:13,
+foods:["almonds","sunflowerSeeds","guava","orange","capsicum","broccoli"]
+},
+{
+title:"Thyroid Support",stage:"ADVANCED CHALLENGES",
+case:"Iodine is needed by the thyroid gland to make thyroid hormones. Include an iodine source and foods that provide selenium.",
+targets:["Iodine","Selenium"],budget:13,
+foods:["iodisedSalt","fish","egg","milk","sunflowerSeeds","brownRice"]
+},
+{
+title:"The Wholegrain Challenge",stage:"ADVANCED CHALLENGES",
+case:"Whole grains provide fibre and B vitamins. Build a plate containing wholegrain foods and a source of iron.",
+targets:["Fibre","Iron"],budget:13,
+foods:["oats","brownRice","wholeRoti","lentils","spinach","beans"]
+},
+{
+title:"Healthy Blood",stage:"EXPERT",
+case:"Iron is needed to make haemoglobin. Vitamin B12 and folate are also important for normal red blood cell formation. Select foods that provide these nutrients.",
+targets:["Iron","Vitamin B12","Folate"],budget:15,
+foods:["spinach","lentils","egg","fortifiedMilk","beans","broccoli"]
+},
+{
+title:"The Muscle Function Mission",stage:"EXPERT",
+case:"Calcium and magnesium both contribute to normal muscle function. Build a plate containing sources of both nutrients.",
+targets:["Calcium","Magnesium"],budget:14,
+foods:["milk","curd","almonds","spinach","pumpkinSeeds","fortifiedSoy"]
+},
+{
+title:"The Complete Plant Plate",stage:"EXPERT",
+case:"Create a plant-based plate that provides protein, iron and vitamin C. Vitamin C helps improve the absorption of non-haem iron.",
+targets:["Protein","Iron","Vitamin C"],budget:15,
+foods:["lentils","chickpeas","beans","spinach","guava","capsicum"]
+},
+{
+title:"The Balanced Nutrient Test",stage:"EXPERT",
+case:"This challenge requires a combination of calcium, vitamin A, vitamin C and protein. Choose a variety of foods to meet all four targets.",
+targets:["Calcium","Vitamin A","Vitamin C","Protein"],budget:17,
+foods:["milk","carrot","spinach","guava","egg","paneer","broccoli"]
+},
+{
+title:"The Ultimate Nutri-Plate",stage:"FINAL BOSS",
+case:"Your final challenge! Build a varied plate that provides iron, calcium, vitamin C and protein. Choose foods from several groups and make every choice count.",
+targets:["Iron","Calcium","Vitamin C","Protein"],budget:18,
+foods:["spinach","lentils","milk","paneer","guava","egg","chickpeas","broccoli"]
+}
 ];
 
-/* TWENTY CASE STUDIES */
-const levels = [
- {
- title:"The Iron Challenge",stage:"Stage 1 • Foundations",difficulty:"Easy",
- case:"A fictional student, Rahul, eats very few iron-rich foods. He is learning which foods contain iron and how Vitamin C helps the body absorb iron from plant sources.",
- targets:["Iron","Vitamin C"],limit:5,budget:13,
- lesson:"Iron is needed to make haemoglobin in red blood cells. Lentils, beans and spinach contain iron. Vitamin C from foods such as guava and oranges helps the body absorb iron from plant foods."
- },
- {
- title:"Building Strong Bones",stage:"Stage 1 • Foundations",difficulty:"Easy",
- case:"Meera's usual meals contain few calcium-rich foods. She wants to learn which foods provide calcium and which nutrient helps the body absorb it.",
- targets:["Calcium","Vitamin D"],limit:5,budget:14,
- lesson:"Calcium helps build strong bones and teeth. Vitamin D helps the body absorb calcium. Milk, curd and fortified milk can provide these nutrients."
- },
- {
- title:"The Vision Mission",stage:"Stage 1 • Foundations",difficulty:"Easy",
- case:"Arjun wants to understand why colourful vegetables are included in a balanced diet. His case study focuses on Vitamin A.",
- targets:["Vitamin A"],limit:4,budget:10,
- lesson:"Vitamin A is important for normal vision and healthy skin. Carrots, spinach, sweet potato and papaya are useful food sources."
- },
- {
- title:"The Vitamin C Case",stage:"Stage 1 • Foundations",difficulty:"Easy",
- case:"Ananya rarely eats fruit. Her nutrition lesson focuses on Vitamin C and the foods that can provide it.",
- targets:["Vitamin C"],limit:4,budget:10,
- lesson:"Vitamin C helps the body form connective tissue and supports normal immune function. Guava, oranges, capsicum and tomatoes are good sources."
- },
- {
- title:"Vegetarian Food Choices",stage:"Stage 2 • Growing Knowledge",difficulty:"Medium",
- case:"Kabir follows a vegetarian eating pattern. He is comparing plant foods with fortified foods to learn about Vitamin B12 and iron.",
- targets:["Vitamin B12","Iron"],limit:5,budget:15,
- lesson:"Vitamin B12 is naturally found mainly in animal foods. Some fortified foods, such as fortified plant milk, can provide it. Lentils and beans provide plant-based iron."
- },
- {
- title:"Wholegrain Power",stage:"Stage 2 • Growing Knowledge",difficulty:"Medium",
- case:"Diya usually chooses refined grains. This case study explores wholegrains and their contribution to Vitamin B1 and magnesium intake.",
- targets:["Vitamin B1","Magnesium"],limit:5,budget:14,
- lesson:"Vitamin B1 helps the body release energy from food. Wholegrains, oats, legumes and nuts can provide Vitamin B1 and magnesium."
- },
- {
- title:"Dairy-Free Choices",stage:"Stage 2 • Growing Knowledge",difficulty:"Medium",
- case:"A fictional student avoids dairy foods. The challenge is to identify suitable fortified alternatives that can provide calcium and Vitamin D.",
- targets:["Calcium","Vitamin D"],limit:5,budget:16,
- lesson:"Fortified soy milk may provide calcium and Vitamin D. Always check the food label because not every plant milk is fortified."
- },
- {
- title:"The Zinc and Magnesium Puzzle",stage:"Stage 2 • Growing Knowledge",difficulty:"Medium",
- case:"Rohan's food choices include very few nuts, seeds and legumes. He is learning about zinc and magnesium sources.",
- targets:["Zinc","Magnesium"],limit:5,budget:15,
- lesson:"Zinc supports normal growth and immune function. Magnesium is needed for normal muscle and nerve function. Beans, nuts and seeds provide these minerals."
- },
- {
- title:"Green Leafy Challenge",stage:"Stage 3 • Nutrient Detectives",difficulty:"Hard",
- case:"Tara does not often eat leafy vegetables. Her challenge is to identify foods that provide folate and Vitamin K.",
- targets:["Folate","Vitamin K"],limit:5,budget:14,
- lesson:"Folate is needed for normal cell growth and division. Vitamin K helps normal blood clotting. Leafy green vegetables are useful sources of both."
- },
- {
- title:"Omega-3 Explorer",stage:"Stage 3 • Nutrient Detectives",difficulty:"Hard",
- case:"A fictional student rarely eats foods containing omega-3 fatty acids. The task is to compare fish and plant-based sources.",
- targets:["Omega-3"],limit:4,budget:15,
- lesson:"Omega-3 fatty acids are important fats. Fish such as oily fish provide EPA and DHA, while walnuts and flax seeds provide ALA, a plant-based omega-3."
- },
- {
- title:"Fruit and Vegetable Variety",stage:"Stage 3 • Nutrient Detectives",difficulty:"Hard",
- case:"Nisha's meals have limited fruit and vegetable variety. She is learning about potassium and Vitamin C.",
- targets:["Potassium","Vitamin C"],limit:5,budget:14,
- lesson:"Potassium helps normal muscle and nerve function. Bananas, potatoes and beans provide potassium. Guava, oranges and capsicum provide Vitamin C."
- },
- {
- title:"Understanding Vitamin B12",stage:"Stage 3 • Nutrient Detectives",difficulty:"Hard",
- case:"Dev is studying how the body gets Vitamin B12 and why protein-rich foods are also part of a balanced diet.",
- targets:["Vitamin B12","Protein"],limit:5,budget:16,
- lesson:"Vitamin B12 is needed for normal red blood cell formation and nerve function. Eggs, dairy, fish and fortified foods can provide it. Pulses, dairy and eggs also provide protein."
- },
- {
- title:"Iron Absorption Expert",stage:"Stage 4 • Expert Cases",difficulty:"Expert",
- case:"Sana's fictional meal plan includes plant-based iron sources but very few Vitamin C-rich foods. She must build a plate that combines both.",
- targets:["Iron","Vitamin C","Protein"],limit:5,budget:16,
- lesson:"Iron from plant foods is called non-haem iron. Vitamin C helps the body absorb it. Combining dal or beans with guava, orange or capsicum is a useful example."
- },
- {
- title:"The Bone Health Case",stage:"Stage 4 • Expert Cases",difficulty:"Expert",
- case:"A student is learning how calcium and Vitamin D work together. The challenge is to include foods that provide both nutrients.",
- targets:["Calcium","Vitamin D","Protein"],limit:5,budget:17,
- lesson:"Calcium is a major mineral in bones and teeth. Vitamin D helps the body absorb calcium. Fortified milk, eggs and fish can contribute to these nutrients."
- },
- {
- title:"Seeds and Healthy Fats",stage:"Stage 4 • Expert Cases",difficulty:"Expert",
- case:"Ishita's usual food choices contain few nuts, seeds and wholegrains. She is learning about Vitamin E and magnesium.",
- targets:["Vitamin E","Magnesium","Zinc"],limit:5,budget:17,
- lesson:"Vitamin E acts as an antioxidant. Nuts and seeds provide Vitamin E. Magnesium is found in wholegrains, legumes and seeds, while zinc is found in legumes, nuts and seeds."
- },
- {
- title:"The Iodine Investigation",stage:"Stage 4 • Expert Cases",difficulty:"Expert",
- case:"A fictional student is learning why iodine is needed and how iodised salt can be included in food in normal, small amounts.",
- targets:["Iodine","Protein"],limit:5,budget:15,
- lesson:"Iodine is needed by the thyroid gland to make thyroid hormones. Iodised salt is a common source. Eggs, dairy and seafood can also provide iodine. Too much salt should be avoided."
- },
- {
- title:"Plant-Based Plate",stage:"Stage 5 • Master Challenges",difficulty:"Master",
- case:"A student is exploring a fully plant-based eating pattern. The challenge is to find plant foods and fortified foods that contribute to several nutrients.",
- targets:["Vitamin B12","Iron","Calcium","Zinc"],limit:6,budget:20,
- lesson:"A plant-based diet needs thoughtful food choices. Fortified foods can provide Vitamin B12. Pulses provide iron and zinc, while fortified soy milk can provide calcium."
- },
- {
- title:"The Variety Challenge",stage:"Stage 5 • Master Challenges",difficulty:"Master",
- case:"A fictional student's meals are repetitive and include only a small range of foods. Build a plate with a wider range of nutrients.",
- targets:["Vitamin A","Vitamin C","Folate","Potassium"],limit:6,budget:20,
- lesson:"Eating a variety of vegetables, fruits, pulses and grains helps provide different vitamins and minerals. No single food provides every nutrient."
- },
- {
- title:"The Food Substitution Case",stage:"Stage 5 • Master Challenges",difficulty:"Master",
- case:"A student is planning meals while avoiding dairy and fish. Find other foods, including fortified options, that can contribute to calcium, Vitamin D, Vitamin B12 and omega-3.",
- targets:["Calcium","Vitamin D","Vitamin B12","Omega-3"],limit:6,budget:22,
- lesson:"Fortified plant milk may provide calcium, Vitamin D and B12. Walnuts and flax seeds provide plant-based omega-3. Check labels because fortification differs between products."
- },
- {
- title:"The Ultimate Nutri-Plate",stage:"Stage 5 • Master Challenges",difficulty:"Master",
- case:"This final fictional case asks you to build a varied plate using a limited number of food choices. You must consider several nutrients and include different food groups.",
- targets:["Iron","Vitamin C","Calcium","Vitamin D","Protein"],limit:6,budget:22,
- lesson:"A balanced diet includes a variety of foods from different food groups. Nutrients work together in the body, and no single food can meet every nutritional need."
- }
-];
+const foods = {
+spinach:{name:"Spinach",emoji:"🥬",group:"Vegetables",cost:2,n:["Iron","Vitamin A","Folate","Vitamin K","Magnesium","Calcium"]},
+carrot:{name:"Carrot",emoji:"🥕",group:"Vegetables",cost:2,n:["Vitamin A","Fibre"]},
+broccoli:{name:"Broccoli",emoji:"🥦",group:"Vegetables",cost:2,n:["Vitamin C","Vitamin K","Folate","Calcium","Fibre"]},
+tomato:{name:"Tomato",emoji:"🍅",group:"Vegetables",cost:1,n:["Vitamin C","Potassium"]},
+sweetPotato:{name:"Sweet Potato",emoji:"🍠",group:"Vegetables",cost:2,n:["Vitamin A","Potassium","Fibre"]},
+capsicum:{name:"Capsicum",emoji:"🫑",group:"Vegetables",cost:2,n:["Vitamin C","Folate"]},
+potato:{name:"Potato",emoji:"🥔",group:"Vegetables",cost:1,n:["Potassium","Vitamin C"]},
+banana:{name:"Banana",emoji:"🍌",group:"Fruits",cost:1,n:["Potassium","Magnesium","Vitamin B6"]},
+guava:{name:"Guava",emoji:"🍈",group:"Fruits",cost:2,n:["Vitamin C","Fibre","Folate"]},
+orange:{name:"Orange",emoji:"🍊",group:"Fruits",cost:2,n:["Vitamin C","Folate"]},
+papaya:{name:"Papaya",emoji:"🍈",group:"Fruits",cost:2,n:["Vitamin A","Vitamin C"]},
+lentils:{name:"Lentils",emoji:"🫘",group:"Protein",cost:2,n:["Iron","Protein","Folate","Magnesium","Fibre"]},
+chickpeas:{name:"Chickpeas",emoji:"🫘",group:"Protein",cost:2,n:["Protein","Iron","Zinc","Magnesium","Folate","Fibre"]},
+beans:{name:"Beans",emoji:"🫘",group:"Protein",cost:2,n:["Protein","Iron","Folate","Fibre","Magnesium"]},
+peas:{name:"Green Peas",emoji:"🫛",group:"Protein",cost:2,n:["Protein","Folate","Vitamin K","Fibre"]},
+egg:{name:"Egg",emoji:"🥚",group:"Protein",cost:2,n:["Protein","Vitamin B12","Vitamin D","Vitamin A","Selenium"]},
+fish:{name:"Fish",emoji:"🐟",group:"Protein",cost:3,n:["Protein","Vitamin B12","Vitamin D","Omega-3","Selenium","Iodine"]},
+chicken:{name:"Chicken",emoji:"🍗",group:"Protein",cost:3,n:["Protein","Vitamin B12","Zinc"]},
+milk:{name:"Milk",emoji:"🥛",group:"Dairy",cost:2,n:["Calcium","Protein","Vitamin B12","Vitamin B2"]},
+curd:{name:"Curd",emoji:"🥣",group:"Dairy",cost:2,n:["Calcium","Protein","Vitamin B12"]},
+paneer:{name:"Paneer",emoji:"🧀",group:"Dairy",cost:3,n:["Calcium","Protein","Vitamin B12"]},
+fortifiedMilk:{name:"Fortified Milk",emoji:"🥛",group:"Dairy",cost:3,n:["Calcium","Vitamin D","Vitamin B12","Protein"]},
+oats:{name:"Oats",emoji:"🥣",group:"Grains",cost:2,n:["Vitamin B1","Magnesium","Fibre","Iron","Protein"]},
+brownRice:{name:"Brown Rice",emoji:"🍚",group:"Grains",cost:2,n:["Vitamin B1","Magnesium","Fibre"]},
+wholeRoti:{name:"Whole-wheat Roti",emoji:"🫓",group:"Grains",cost:2,n:["Fibre","Iron","Vitamin B1","Magnesium"]},
+almonds:{name:"Almonds",emoji:"🌰",group:"Nuts & Seeds",cost:2,n:["Vitamin E","Magnesium","Calcium","Healthy Fats","Protein"]},
+pumpkinSeeds:{name:"Pumpkin Seeds",emoji:"🎃",group:"Nuts & Seeds",cost:2,n:["Zinc","Magnesium","Iron","Protein","Healthy Fats"]},
+walnuts:{name:"Walnuts",emoji:"🌰",group:"Nuts & Seeds",cost:3,n:["Omega-3","Healthy Fats","Magnesium"]},
+flaxSeeds:{name:"Flax Seeds",emoji:"🌱",group:"Nuts & Seeds",cost:2,n:["Omega-3","Fibre","Healthy Fats"]},
+chiaSeeds:{name:"Chia Seeds",emoji:"🌱",group:"Nuts & Seeds",cost:2,n:["Omega-3","Fibre","Calcium","Magnesium"]},
+sunflowerSeeds:{name:"Sunflower Seeds",emoji:"🌻",group:"Nuts & Seeds",cost:2,n:["Vitamin E","Selenium","Magnesium","Healthy Fats"]},
+fortifiedSoy:{name:"Fortified Soy Milk",emoji:"🧃",group:"Dairy Alternatives",cost:3,n:["Calcium","Vitamin D","Protein"]},
+tofu:{name:"Tofu",emoji:"⬜",group:"Dairy Alternatives",cost:2,n:["Calcium","Protein","Iron"]},
+mushroom:{name:"Mushroom",emoji:"🍄",group:"Vegetables",cost:2,n:["Vitamin D","Selenium"]},
+iodisedSalt:{name:"Iodised Salt",emoji:"🧂",group:"Other",cost:1,n:["Iodine"]}
+};
 
 let currentLevel=0;
 let selected=[];
-let completed=JSON.parse(localStorage.getItem("nutriCompleted")||"[]");
-let lastResult=false;
+let activeGroup="All";
+let unlocked=Number(localStorage.getItem("nutriUnlocked")||1);
+let completed=JSON.parse(localStorage.getItem("nutriCompleted")||"{}");
+let stars=JSON.parse(localStorage.getItem("nutriStars")||"{}");
 
 function showScreen(id){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
+  ["homeScreen","gameScreen","resultScreen"].forEach(s=>document.getElementById(s).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0,0);
 }
-function showHome(){showScreen("home")}
 function showLevels(){
- renderLevels();
- showScreen("levels");
+  showScreen("homeScreen");
+  document.getElementById("levelsSection").scrollIntoView({behavior:"smooth"});
 }
+function goHome(){renderLevels();showScreen("homeScreen")}
 function renderLevels(){
- const grid=document.getElementById("levelGrid");
- grid.innerHTML="";
- levels.forEach((level,i)=>{
-  const unlocked=i===0||completed.includes(i-1);
-  const done=completed.includes(i);
-  const card=document.createElement("button");
-  card.className="level-card "+(done?"completed":unlocked?"unlocked":"locked");
-  card.disabled=!unlocked;
-  card.innerHTML=`<strong>${done?"⭐ ":""}Level ${i+1}</strong><small>${level.difficulty}</small><br><small>${done?"Completed":unlocked?"Unlocked":"🔒 Locked"}</small>`;
-  card.onclick=()=>startLevel(i);
-  grid.appendChild(card);
- });
+  const grid=document.getElementById("levelGrid");
+  grid.innerHTML="";
+  let count=Object.keys(completed).filter(k=>completed[k]).length;
+  document.getElementById("homeProgress").textContent=count+" / 20 COMPLETED";
+  levels.forEach((l,i)=>{
+    const done=!!completed[i];
+    const locked=i+1>unlocked;
+    const card=document.createElement("button");
+    card.className="level-card"+(done?" done":"");
+    card.disabled=locked;
+    card.innerHTML=`
+      <div class="level-number">LEVEL ${String(i+1).padStart(2,"0")}</div>
+      <h3>${locked?"🔒 ":done?"✓ ":""}${l.title}</h3>
+      <p>${l.stage}</p>
+      <div class="level-stars">${done?"★".repeat(stars[i]||1):locked?"LOCKED":"PLAY →"}</div>`;
+    card.onclick=()=>startLevel(i);
+    grid.appendChild(card);
+  });
 }
-function startLevel(index){
- currentLevel=index;
- selected=[];
- lastResult=false;
- const l=levels[index];
- document.getElementById("levelTitle").textContent=`Level ${index+1}: ${l.title}`;
- document.getElementById("stageTag").textContent=l.stage.toUpperCase();
- document.getElementById("caseText").textContent=l.case;
- document.getElementById("levelInstruction").textContent=
-  `Choose up to ${l.limit} foods. Your budget is ${l.budget} points. Try to meet every nutrient target and include a variety of food groups.`;
- document.getElementById("targetList").innerHTML=l.targets.map(t=>`<span class="target">${t}</span>`).join("");
- document.getElementById("foodLimit").textContent=`0 / ${l.limit} foods`;
- renderFoods();
- updatePlate();
- showScreen("game");
+function startLevel(i){
+  currentLevel=i;selected=[];activeGroup="All";
+  const l=levels[i];
+  document.getElementById("levelTitle").textContent=l.title;
+  document.getElementById("stageTag").textContent="STAGE "+String(Math.floor(i/4)+1).padStart(2,"0")+" · "+l.stage;
+  document.getElementById("caseText").textContent=l.case;
+  document.getElementById("targetList").innerHTML=l.targets.map(t=>`<span class="target">${t}</span>`).join("");
+  document.getElementById("budgetText").textContent=l.budget+" pts";
+  document.getElementById("countText").textContent="0 / 6";
+  document.getElementById("progressText").textContent="LEVEL "+(i+1)+" / 20";
+  document.getElementById("progressFill").style.width=((i+1)/20*100)+"%";
+  document.getElementById("feedback").className="feedback hidden";
+  renderGroups();renderFoods();updatePlate();updateMeters();
+  showScreen("gameScreen");
 }
+function renderGroups(){
+  const groups=["All","Vegetables","Fruits","Protein","Dairy","Grains","Nuts & Seeds","Dairy Alternatives","Other"];
+  document.getElementById("groupButtons").innerHTML=groups.map(g=>
+    `<button class="group-btn ${g===activeGroup?"active":""}" onclick="setGroup('${g}')">${g}</button>`
+  ).join("");
+}
+function setGroup(g){activeGroup=g;renderGroups();renderFoods()}
 function renderFoods(){
- const grid=document.getElementById("foodGrid");
- grid.innerHTML="";
- foods.forEach(food=>{
-  const card=document.createElement("button");
-  card.className="food-card"+(selected.includes(food.id)?" selected":"");
-  card.innerHTML=`
-   <span class="food-icon">${food.icon}</span>
-   <div class="food-name">${food.name}</div>
-   <div class="food-info">${food.group}</div>
-   <div class="food-cost">${food.cost} budget points</div>`;
-  card.onclick=()=>toggleFood(food.id);
-  grid.appendChild(card);
- });
+  const l=levels[currentLevel];
+  const available=l.foods.filter(id=>foods[id]&&(activeGroup==="All"||foods[id].group===activeGroup));
+  document.getElementById("foodGrid").innerHTML=available.map(id=>{
+    const f=foods[id],is=selected.includes(id);
+    return `<button class="food-card ${is?"selected":""}" onclick="toggleFood('${id}')">
+      ${is?'<span class="tick">✓</span>':""}
+      <span class="emoji">${f.emoji}</span><strong>${f.name}</strong><small>${f.cost} pts</small>
+    </button>`;
+  }).join("")||'<p style="color:#aaa;font-size:13px">No foods in this group for this challenge.</p>';
 }
-function currentFoods(){return selected.map(id=>foods.find(f=>f.id===id)).filter(Boolean)}
-function totalCost(){return currentFoods().reduce((sum,f)=>sum+f.cost,0)}
+function totalCost(){return selected.reduce((sum,id)=>sum+foods[id].cost,0)}
 function toggleFood(id){
- const l=levels[currentLevel];
- if(selected.includes(id)){
-  selected=selected.filter(x=>x!==id);
- }else{
-  if(selected.length>=l.limit){
-   showFeedback(`Your limit is ${l.limit} foods. Remove a food before adding another.`);
-   return;
+  if(selected.includes(id)){selected=selected.filter(x=>x!==id)}
+  else{
+    if(selected.length>=6){showFeedback("You can choose up to 6 foods. Remove one to add another.","bad");return}
+    if(totalCost()+foods[id].cost>levels[currentLevel].budget){showFeedback("That would exceed your food budget. Choose a different combination.","bad");return}
+    selected.push(id);
   }
-  const food=foods.find(f=>f.id===id);
-  if(totalCost()+food.cost>l.budget){
-   showFeedback(`That would exceed your budget of ${l.budget} points. Try a different combination.`);
-   return;
-  }
-  selected.push(id);
- }
- renderFoods();
- updatePlate();
-}
-function updatePlate(){
- const l=levels[currentLevel];
- const plate=document.getElementById("plate");
- const chosen=currentFoods();
- plate.innerHTML=chosen.length?chosen.map(f=>`<div class="plate-food" title="${f.name}">${f.icon}</div>`).join(""):`<div class="empty-plate">Choose foods<br>to fill your plate!</div>`;
- document.getElementById("foodCount").textContent=selected.length;
- document.getElementById("budgetCount").textContent=totalCost();
- document.getElementById("groupsCount").textContent=new Set(chosen.map(f=>f.group)).size;
- document.getElementById("foodLimit").textContent=`${selected.length} / ${l.limit} foods`;
- updateMeters();
-}
-function nutrientCovered(nutrient){
- return currentFoods().some(f=>f.n.includes(nutrient));
-}
-function updateMeters(){
- const l=levels[currentLevel];
- const meters=document.getElementById("meters");
- meters.innerHTML=l.targets.map(n=>{
-  const covered=nutrientCovered(n);
-  return `<div class="meter-row">
-   <div class="meter-label"><span>${n}</span><span>${covered?"✓ Covered":"Not yet covered"}</span></div>
-   <div class="meter-bg"><div class="meter-fill ${covered?"":"missing"}" style="width:${covered?100:8}%"></div></div>
-  </div>`;
- }).join("");
-}
-function showFeedback(message){
- document.getElementById("feedback").textContent=message;
+  document.getElementById("countText").textContent=selected.length+" / 6";
+  document.getElementById("budgetText").textContent=(levels[currentLevel].budget-totalCost())+" pts left";
+  renderFoods();updatePlate();updateMeters();
+  document.getElementById("feedback").classList.add("hidden");
 }
 function clearPlate(){
- selected=[];
- renderFoods();
- updatePlate();
- showFeedback("Your plate has been cleared. Try a new combination!");
+  selected=[];document.getElementById("countText").textContent="0 / 6";
+  document.getElementById("budgetText").textContent=levels[currentLevel].budget+" pts";
+  renderFoods();updatePlate();updateMeters();
+  document.getElementById("feedback").classList.add("hidden");
+}
+function updatePlate(){
+  const plate=document.getElementById("plate");
+  if(!selected.length){plate.innerHTML='<div class="plate-empty">Choose foods from the left to build your plate.</div>';return}
+  plate.innerHTML=selected.map(id=>`<div class="plate-item" title="${foods[id].name}">${foods[id].emoji}</div>`).join("");
+}
+function nutrientPresent(n){
+  return selected.some(id=>foods[id].n.includes(n));
+}
+function updateMeters(){
+  const targets=levels[currentLevel].targets;
+  document.getElementById("meters").innerHTML=targets.map(n=>{
+    const yes=nutrientPresent(n);
+    return `<div class="meter">
+      <div class="meter-head"><span>${n}</span><span>${yes?"✓ PRESENT":"NOT YET"}</span></div>
+      <div class="meter-track"><div class="meter-fill ${yes?"good":"low"}" style="width:${yes?100:0}%"></div></div>
+    </div>`;
+  }).join("");
+}
+function showFeedback(msg,type){
+  const el=document.getElementById("feedback");
+  el.textContent=msg;el.className="feedback "+type;
 }
 function checkPlate(){
- const l=levels[currentLevel];
- if(selected.length===0){
-  showFeedback("Your plate is empty! Choose some foods first.");
-  return;
- }
- const missing=l.targets.filter(n=>!nutrientCovered(n));
- const groups=new Set(currentFoods().map(f=>f.group));
- if(missing.length){
-  showFeedback("Still missing: "+missing.join(", ")+". Look at the food choices and check their nutrients.");
-  return;
- }
- if(groups.size<2){
-  showFeedback("You have met the nutrient targets! Try including foods from at least two food groups for more variety.");
-  return;
- }
- const stars=groups.size>=3?3:2;
- if(!completed.includes(currentLevel)){
-  completed.push(currentLevel);
+  if(!selected.length){showFeedback("Your plate is empty! Choose some foods first.","bad");return}
+  const l=levels[currentLevel];
+  const missing=l.targets.filter(n=>!nutrientPresent(n));
+  if(missing.length){
+    showFeedback("Not quite! Your plate still needs: "+missing.join(", ")+". Look at the Nutri-Meter and try again.","bad");
+    return;
+  }
+  const groups=new Set(selected.map(id=>foods[id].group));
+  let score=groups.size>=4?3:groups.size>=3?2:1;
+  completed[currentLevel]=true;
+  stars[currentLevel]=Math.max(stars[currentLevel]||0,score);
+  unlocked=Math.max(unlocked,Math.min(20,currentLevel+2));
   localStorage.setItem("nutriCompleted",JSON.stringify(completed));
- }
- lastResult=true;
- document.getElementById("resultIcon").textContent=stars===3?"🏆":"⭐";
- document.getElementById("resultTitle").textContent=stars===3?"Excellent work!":"Level completed!";
- document.getElementById("resultText").textContent=
-  `You met all ${l.targets.length} nutrient targets and used ${groups.size} food groups. You earned ${stars} stars!`;
- document.getElementById("lessonText").textContent=l.lesson;
- document.getElementById("nextButton").style.display=currentLevel===levels.length-1?"none":"inline-block";
- showScreen("result");
+  localStorage.setItem("nutriStars",JSON.stringify(stars));
+  localStorage.setItem("nutriUnlocked",String(unlocked));
+  showResult(score,groups.size);
+}
+function showResult(score,groupCount){
+  document.getElementById("resultIcon").textContent=score===3?"🏆":"🎉";
+  document.getElementById("resultTitle").textContent="Level completed!";
+  document.getElementById("resultStars").textContent="★".repeat(score)+"☆".repeat(3-score);
+  document.getElementById("resultMessage").textContent=
+    "Great work! You met every nutrient target using "+selected.length+
+    " foods from "+groupCount+" food group"+(groupCount===1?"":"s")+
+    ". You have unlocked your next challenge.";
+  document.getElementById("nextButton").textContent=currentLevel===19?"BACK TO LEVELS":"NEXT LEVEL →";
+  showScreen("resultScreen");
 }
 function nextLevel(){
- if(currentLevel<levels.length-1){
+  if(currentLevel===19){goHome();return}
   startLevel(currentLevel+1);
- }else{
-  showLevels();
- }
 }
 renderLevels();
 </script>
 </body>
 </html>
+
+
