@@ -1,632 +1,233 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nutri-Plate | Build Your Balance</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>Nutri-Plate: The Lost Recipe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --bg:#101014;
-  --panel:#1b1a24;
-  --panel2:#242130;
-  --purple:#8274e8;
-  --purple2:#b8acff;
-  --text:#f8f7ff;
-  --muted:#a6a2b5;
-  --green:#69d6a1;
-  --red:#ff7185;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:'Nunito',sans-serif;
-  min-height:100vh;
-}
-button{font-family:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--purple2);outline-offset:3px}
-.hidden{display:none!important}
-.screen{min-height:100vh}
-.container{width:min(1150px,92%);margin:auto}
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:22px 0;border-bottom:1px solid #ffffff12;
-}
-.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:900}
-.brand-icon{
-  width:42px;height:42px;border-radius:14px;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,#8274e8,#51449f);
-  box-shadow:0 0 25px #8274e855;font-size:23px;
-}
-.brand span{color:var(--purple2)}
-.small-label{color:var(--muted);font-size:12px;letter-spacing:2px;font-weight:900}
-.btn{
-  border:0;border-radius:14px;padding:13px 22px;
-  font-weight:900;font-size:14px;transition:.2s;
-}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
-.btn-primary{background:linear-gradient(135deg,#9588ff,#6859ca);color:white;box-shadow:0 8px 25px #8274e833}
-.btn-secondary{background:#ffffff12;color:white;border:1px solid #ffffff18}
-.btn-danger{background:#ff718522;color:#ff9cab;border:1px solid #ff718544}
-.hero{
-  display:grid;grid-template-columns:1.2fr .8fr;gap:35px;
-  align-items:center;padding:75px 0 55px;
-}
-.hero h1{font-size:clamp(43px,7vw,76px);line-height:1.02;margin:15px 0;font-weight:900;letter-spacing:-2px}
-.hero h1 span{color:var(--purple2)}
-.hero p{color:var(--muted);font-size:17px;max-width:550px;line-height:1.7}
-.hero-art{
-  min-height:310px;border-radius:35px;display:grid;place-items:center;
-  background:radial-gradient(circle at center,#6555b855,transparent 65%),#1a1824;
-  border:1px solid #ffffff12;position:relative;overflow:hidden;
-}
-.hero-plate{
-  width:235px;height:235px;border-radius:50%;
-  background:radial-gradient(circle,#fff 0%,#f4f1ff 67%,#b7aaff 69%,#7566cf 75%,#342d58 79%);
-  box-shadow:0 0 55px #9382ff77,0 20px 40px #0008;
-  display:grid;place-items:center;font-size:45px;
-  transform:rotate(-8deg);
-}
-.hero-food{position:absolute;bottom:24px;right:28px;font-size:38px}
-.hero-tag{
-  position:absolute;top:24px;left:24px;background:#ffffff12;
-  border:1px solid #ffffff20;border-radius:12px;padding:9px 13px;
-  color:var(--purple2);font-size:12px;font-weight:900;
-}
-.section-title{font-size:25px;font-weight:900;margin:0 0 8px}
-.section-sub{color:var(--muted);margin:0 0 25px}
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:15px 0 55px}
-.feature{
-  background:var(--panel);border:1px solid #ffffff10;border-radius:20px;padding:22px;
-}
-.feature-icon{font-size:26px;margin-bottom:12px}
-.feature h3{margin:0 0 6px;font-size:16px}
-.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-.level-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:35px 0 18px}
-.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;padding-bottom:60px}
-.level-card{
-  background:linear-gradient(145deg,#242130,#191820);
-  border:1px solid #ffffff12;border-radius:18px;padding:18px 14px;
-  text-align:left;color:white;min-height:135px;transition:.2s;
-}
-.level-card:not(:disabled):hover{transform:translateY(-4px);border-color:var(--purple)}
-.level-card:disabled{opacity:.4;cursor:not-allowed}
-.level-card.done{border-color:#69d6a166}
-.level-number{font-size:11px;color:var(--purple2);font-weight:900;letter-spacing:1px}
-.level-card h3{font-size:15px;margin:9px 0 5px}
-.level-card p{font-size:11px;color:var(--muted);margin:0}
-.level-stars{color:#ffcf70;margin-top:10px;font-size:13px}
-.footer{text-align:center;color:#777386;font-size:12px;padding:20px;border-top:1px solid #ffffff10}
-
-/* GAME */
-.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
-.game-layout{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;padding:10px 0 45px}
-.panel{
-  background:var(--panel);border:1px solid #ffffff12;
-  border-radius:23px;padding:22px;
-}
-.panel h2{margin:0 0 7px;font-size:21px}
-.panel-description{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 18px}
-.case-tag{
-  display:inline-block;background:#8274e822;color:var(--purple2);
-  padding:6px 10px;border-radius:9px;font-size:11px;font-weight:900;
-  letter-spacing:1px;margin-bottom:12px;
-}
-.case-box{background:#ffffff08;border:1px solid #ffffff10;padding:15px;border-radius:15px;margin-bottom:16px}
-.case-box p{color:#e2def2;font-size:14px;line-height:1.65;margin:0}
-.target-list{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
-.target{
-  font-size:11px;font-weight:900;background:#8274e822;
-  color:var(--purple2);padding:7px 10px;border-radius:9px;
-}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
-.stat{background:#ffffff08;border-radius:13px;padding:12px}
-.stat small{color:var(--muted);display:block;font-size:11px}
-.stat strong{font-size:20px}
-.food-groups{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
-.group-btn{
-  border:1px solid #ffffff18;background:#ffffff08;color:#aaa5bb;
-  padding:8px 12px;border-radius:10px;font-weight:800;font-size:12px;
-}
-.group-btn.active{background:#8274e833;color:white;border-color:var(--purple)}
-.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.food-card{
-  background:#ffffff08;border:1px solid #ffffff10;color:white;
-  border-radius:14px;padding:12px 7px;min-height:105px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:4px;transition:.18s;position:relative;
-}
-.food-card:hover{border-color:var(--purple);background:#8274e81b}
-.food-card.selected{border-color:var(--green);background:#69d6a119}
-.food-card .emoji{font-size:29px}
-.food-card strong{font-size:12px;text-align:center}
-.food-card small{font-size:10px;color:var(--muted)}
-.food-card .tick{position:absolute;top:5px;right:7px;color:var(--green);font-weight:900}
-.plate-wrap{
-  min-height:315px;display:grid;place-items:center;
-  background:radial-gradient(circle,#8274e82b,transparent 68%);
-  margin:5px 0 15px;
-}
-.plate{
-  width:min(290px,75vw);height:min(290px,75vw);border-radius:50%;
-  background:radial-gradient(circle,#fff 0%,#faf9ff 72%,#d8d0ff 73%,#a99bff 77%,#51448e 81%,#28233e 84%);
-  box-shadow:0 0 45px #9a89ff55,0 18px 35px #0009;
-  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
-  align-content:center;gap:8px;padding:36px;position:relative;
-}
-.plate:after{
-  content:"";position:absolute;inset:18px;border-radius:50%;
-  border:1px solid #b8acff55;pointer-events:none;
-}
-.plate-item{
-  width:55px;height:55px;border-radius:50%;
-  background:#f0edfa;box-shadow:0 3px 8px #0002;
-  display:grid;place-items:center;font-size:30px;
-  animation:pop .25s ease;
-}
-@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
-.plate-empty{color:#9992aa;font-size:12px;text-align:center;max-width:130px;line-height:1.5}
-.meter{margin:13px 0}
-.meter-head{display:flex;justify-content:space-between;font-size:12px;font-weight:900;margin-bottom:6px}
-.meter-track{height:10px;background:#ffffff12;border-radius:20px;overflow:hidden}
-.meter-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#7565d4,#b9acff);transition:width .3s}
-.meter-fill.good{background:linear-gradient(90deg,#40bd89,#8be6b7)}
-.meter-fill.low{background:linear-gradient(90deg,#e5a34d,#ffcf70)}
-.plate-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
-.plate-actions .btn{flex:1}
-.feedback{padding:12px;border-radius:12px;font-size:13px;line-height:1.5;margin-top:13px}
-.feedback.good{background:#69d6a119;color:#91e9bb;border:1px solid #69d6a144}
-.feedback.bad{background:#ff718519;color:#ff9cab;border:1px solid #ff718544}
-.progress-line{height:7px;background:#ffffff12;border-radius:10px;overflow:hidden;flex:1}
-.progress-line div{height:100%;background:var(--purple);transition:.3s}
-.game-progress{display:flex;align-items:center;gap:12px;min-width:150px}
-.game-progress small{color:var(--muted);font-size:11px;white-space:nowrap}
-.result-card{
-  max-width:620px;margin:70px auto;background:var(--panel);
-  border:1px solid #ffffff15;border-radius:28px;padding:40px;text-align:center;
-}
-.result-icon{font-size:65px}
-.result-card h1{font-size:38px;margin:12px 0}
-.result-card p{color:var(--muted);line-height:1.6}
-.result-stars{font-size:35px;color:#ffcf70;letter-spacing:6px;margin:15px}
-.result-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
-@media(max-width:800px){
-  .hero{grid-template-columns:1fr;padding:45px 0 30px}
-  .hero-art{min-height:260px}
-  .level-grid{grid-template-columns:repeat(3,1fr)}
-  .game-layout{grid-template-columns:1fr}
-}
-@media(max-width:480px){
-  .feature-grid{grid-template-columns:1fr}
-  .level-grid{grid-template-columns:repeat(2,1fr)}
-  .hero h1{font-size:48px}
-  .panel{padding:16px}
-  .food-grid{grid-template-columns:repeat(3,1fr)}
-  .game-top{flex-wrap:wrap}
-  .result-card{padding:25px;margin:35px auto}
-}
+:root{--bg:#101014;--panel:#1b1a24;--panel2:#242130;--purple:#8274e8;--purple2:#b8acff;--text:#f8f7ff;--muted:#a6a2b5;--green:#69d6a1;--red:#ff7185;--gold:#ffcf70}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Nunito,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--purple2);outline-offset:3px}.hidden{display:none!important}.screen{min-height:100vh}.container{width:min(1150px,92%);margin:auto}.topbar,.game-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:900}.brand-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#8274e8,#51449f);box-shadow:0 0 25px #8274e855;font-size:23px}.brand span{color:var(--purple2)}.small-label{color:var(--muted);font-size:11px;letter-spacing:2px;font-weight:900}.btn{border:0;border-radius:14px;padding:12px 19px;font-weight:900;font-size:14px;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn-primary{background:linear-gradient(135deg,#9588ff,#6859ca);color:white;box-shadow:0 8px 25px #8274e833}.btn-secondary{background:#ffffff12;color:white;border:1px solid #ffffff18}.btn-danger{background:#ff718522;color:#ff9cab;border:1px solid #ff718544}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center;padding:65px 0 45px}.hero h1{font-size:clamp(43px,7vw,76px);line-height:1.02;margin:15px 0;font-weight:900;letter-spacing:-2px}.hero h1 span{color:var(--purple2)}.hero p{color:var(--muted);font-size:17px;max-width:570px;line-height:1.7}.hero-art{min-height:310px;border-radius:35px;display:grid;place-items:center;background:radial-gradient(circle at center,#6555b855,transparent 65%),#1a1824;border:1px solid #ffffff12;position:relative;overflow:hidden}.hero-plate{animation:plateFloat 4s ease-in-out infinite;will-change:transform;width:235px;height:235px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#f4f1ff 67%,#b7aaff 69%,#7566cf 75%,#342d58 79%);box-shadow:0 0 55px #9382ff77,0 20px 40px #0008;display:grid;place-items:center;font-size:42px;transform:rotate(-8deg);color:#51449f}.hero-tag{position:absolute;top:22px;left:22px;background:#ffffff12;border:1px solid #ffffff20;border-radius:12px;padding:9px 13px;color:var(--purple2);font-size:11px;font-weight:900}.hero-caption{position:absolute;bottom:18px;color:var(--purple2);font-weight:900;font-size:12px;letter-spacing:1px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:10px 0 42px}.feature,.panel,.world-card,.level-card,.story-card{background:var(--panel);border:1px solid #ffffff12;border-radius:20px;padding:20px}.feature-icon{font-size:26px;margin-bottom:9px}.feature h3{margin:0 0 6px}.feature p,.muted{color:var(--muted);font-size:13px;line-height:1.55;margin:0}.section-title{font-size:25px;font-weight:900;margin:0 0 7px}.section-sub{color:var(--muted);margin:0 0 22px}.world-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}.world-card{padding:16px;min-height:155px;background:linear-gradient(145deg,#242130,#191820)}.world-card h3{font-size:14px;margin:8px 0 5px}.world-card p{font-size:11px;color:var(--muted);margin:0}.world-icon{font-size:25px}.world-progress{height:5px;background:#ffffff12;border-radius:10px;margin-top:13px;overflow:hidden}.world-progress div{height:100%;background:var(--purple)}.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding-bottom:50px}.level-card{color:white;text-align:left;min-height:135px;transition:.2s;background:linear-gradient(145deg,#242130,#191820)}.level-card:not(:disabled):hover{transform:translateY(-4px);border-color:var(--purple)}.level-card:disabled{opacity:.4;cursor:not-allowed}.level-card.done{border-color:#69d6a166}.level-number{font-size:10px;color:var(--purple2);font-weight:900;letter-spacing:1px}.level-card h3{font-size:14px;margin:8px 0 5px}.level-card p{font-size:11px;color:var(--muted);margin:0}.level-stars{color:var(--gold);margin-top:9px;font-size:12px}.footer{text-align:center;color:#777386;font-size:12px;padding:20px;border-top:1px solid #ffffff10}.game-top{border:0}.game-progress{display:flex;align-items:center;gap:10px;min-width:150px}.progress-line{height:7px;background:#ffffff12;border-radius:10px;overflow:hidden;flex:1}.progress-line div{height:100%;background:var(--purple);transition:.3s}.game-progress small{color:var(--muted);font-size:11px;white-space:nowrap}.game-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;padding:10px 0 45px}.panel{border-radius:23px;padding:22px}.panel h2{margin:0 0 7px;font-size:21px}.panel-description{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 16px}.case-tag{display:inline-block;background:#8274e822;color:var(--purple2);padding:6px 10px;border-radius:9px;font-size:10px;font-weight:900;letter-spacing:1px;margin-bottom:12px}.case-box{background:#ffffff08;border:1px solid #ffffff10;padding:14px;border-radius:15px;margin-bottom:14px}.case-box p{color:#e2def2;font-size:13px;line-height:1.6;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}.stat{background:#ffffff08;border-radius:13px;padding:11px}.stat small{color:var(--muted);display:block;font-size:10px}.stat strong{font-size:19px}.game-area{min-height:310px;background:radial-gradient(circle,#8274e81a,transparent 70%);border:1px solid #ffffff0c;border-radius:18px;padding:15px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}.action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}.choice{background:#ffffff0c;border:1px solid #ffffff18;color:white;border-radius:14px;padding:13px 10px;min-height:78px;font-weight:800}.choice:hover{border-color:var(--purple);background:#8274e81b}.choice .emoji{display:block;font-size:27px;margin-bottom:5px}.choice.selected{border-color:var(--green);background:#69d6a119}.choice.correct{border-color:var(--green)}.choice.wrong{border-color:var(--red)}.feedback{padding:11px;border-radius:12px;font-size:13px;line-height:1.5;margin-top:12px;width:100%}.feedback.good{background:#69d6a119;color:#91e9bb;border:1px solid #69d6a144}.feedback.bad{background:#ff718519;color:#ff9cab;border:1px solid #ff718544}.plate-wrap{min-height:270px;display:grid;place-items:center;background:radial-gradient(circle,#8274e82b,transparent 68%);width:100%}.plate{width:min(270px,68vw);height:min(270px,68vw);border-radius:50%;background:radial-gradient(circle,#fff 0%,#faf9ff 72%,#d8d0ff 73%,#a99bff 77%,#51448e 81%,#28233e 84%);box-shadow:0 0 45px #9a89ff55,0 18px 35px #0009;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:7px;padding:34px;position:relative}.plate:after{content:"";position:absolute;inset:17px;border-radius:50%;border:1px solid #b8acff55;pointer-events:none}.plate-item{width:48px;height:48px;border-radius:50%;background:#f0edfa;box-shadow:0 3px 8px #0002;display:grid;place-items:center;font-size:27px;animation:pop .25s ease}.plate-empty{color:#9992aa;font-size:12px;text-align:center;max-width:130px;line-height:1.5}@keyframes pop{from{transform:scale(.3) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes plateFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(-4deg)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 28px #9382ff44,0 18px 35px #0008}50%{box-shadow:0 0 62px #a99aff99,0 18px 35px #0008}}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tokenFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes relicSpin{from{transform:rotate(-12deg) scale(.75)}to{transform:rotate(0) scale(1)}}
+@keyframes softBlink{0%,100%{opacity:1}50%{opacity:.55}}
+.screen:not(.hidden){animation:screenIn .35s ease both}
+.plate{animation:glowPulse 3.5s ease-in-out infinite}
+.food-card{transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.food-card:hover{transform:translateY(-3px)}
+.world-icon{display:inline-block;animation:tokenFloat 3s ease-in-out infinite}
+.result-icon{display:inline-block;animation:relicSpin .55s cubic-bezier(.2,.8,.2,1) both}
+.hero-caption{animation:softBlink 3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}.meter{margin:10px 0;width:100%}.meter-head{display:flex;justify-content:space-between;font-size:11px;font-weight:900;margin-bottom:5px}.meter-track{height:9px;background:#ffffff12;border-radius:20px;overflow:hidden}.meter-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#7565d4,#b9acff);transition:width .3s}.meter-fill.good{background:linear-gradient(90deg,#40bd89,#8be6b7)}.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.food-card{background:#ffffff08;border:1px solid #ffffff10;color:white;border-radius:13px;padding:10px 5px;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.food-card:hover{border-color:var(--purple)}.food-card.selected{border-color:var(--green);background:#69d6a119}.food-card .emoji{font-size:26px}.food-card strong{font-size:11px}.food-card small{font-size:10px;color:var(--muted)}.group-row{display:flex;gap:6px;flex-wrap:wrap;width:100%}.group-btn{border:1px solid #ffffff18;background:#ffffff08;color:#aaa5bb;padding:7px 10px;border-radius:9px;font-weight:800;font-size:11px}.group-btn.active{background:#8274e833;color:white;border-color:var(--purple)}.meter-area{width:100%;padding:5px 4px}.platform-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}.platform-wrap canvas{width:100%;max-width:620px;background:linear-gradient(#211d38,#171522);border:1px solid #ffffff20;border-radius:14px;touch-action:none}.platform-controls{display:flex;gap:12px;justify-content:center}.platform-controls button{width:65px;height:48px;border:1px solid #ffffff25;border-radius:12px;background:#8274e833;color:white;font-size:20px;font-weight:900}.inventory{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.inventory-item{background:#8274e822;color:var(--purple2);border:1px solid #8274e855;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:900}.story-card{margin:15px 0;background:linear-gradient(135deg,#28213f,#191820);border-color:#8274e844}.story-card h3{margin:0 0 7px;color:var(--purple2)}.story-card p{margin:0;color:#d8d3e8;font-size:13px;line-height:1.6}.result-card{max-width:650px;margin:65px auto;background:var(--panel);border:1px solid #ffffff15;border-radius:28px;padding:38px;text-align:center}.result-icon{font-size:65px}.result-card h1{font-size:36px;margin:12px 0}.result-card p{color:var(--muted);line-height:1.6}.result-stars{font-size:34px;color:var(--gold);letter-spacing:6px;margin:14px}.result-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}.modal-backdrop{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:20px;z-index:5}.modal{max-width:500px;width:100%;background:var(--panel);border:1px solid #8274e866;border-radius:22px;padding:25px}.modal h2{margin-top:0}.modal p{color:var(--muted);line-height:1.6}.timer{font-size:24px;font-weight:900;color:var(--purple2)}.final-build{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:40px 0 25px}.world-grid{grid-template-columns:repeat(2,1fr)}.level-grid{grid-template-columns:repeat(3,1fr)}.game-layout{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.feature-grid{grid-template-columns:1fr}.level-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:47px}.panel{padding:15px}.topbar{flex-wrap:wrap}.game-top{flex-wrap:wrap}.result-card{padding:23px;margin:35px auto}.stats{grid-template-columns:repeat(3,1fr)}.final-build{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-<!-- HOME -->
 <section id="homeScreen" class="screen">
-  <div class="container">
-    <header class="topbar">
-      <div class="brand"><div class="brand-icon">🥗</div> NUTRI<span>PLATE</span></div>
-      <div class="small-label">LEARN · BUILD · BALANCE</div>
-    </header>
-
-    <div class="hero">
-      <div>
-        <div class="small-label">YOUR NUTRITION ADVENTURE STARTS HERE</div>
-        <h1>Build your<br><span>perfect plate.</span></h1>
-        <p>Take on nutrition challenges, discover essential vitamins and minerals, and build balanced plates to complete all 20 levels.</p>
-        <button class="btn btn-primary" onclick="showLevels()">START PLAYING ↗</button>
-      </div>
-      <div class="hero-art">
-        <div class="hero-tag">NUTRITION CHALLENGE</div>
-        <div class="hero-plate">🥦 🥕 🍅</div>
-        <div class="hero-food">🍎 🥛</div>
-      </div>
-    </div>
-
-    <div class="feature-grid">
-      <div class="feature"><div class="feature-icon">🧠</div><h3>Learn nutrition</h3><p>Understand vitamins, minerals, proteins and their functions.</p></div>
-      <div class="feature"><div class="feature-icon">🍽️</div><h3>Build your plate</h3><p>Choose foods and watch them appear on your plate.</p></div>
-      <div class="feature"><div class="feature-icon">🏆</div><h3>Beat 20 levels</h3><p>Complete specific nutrition cases and unlock new challenges.</p></div>
-    </div>
-
-    <div id="levelsSection">
-      <div class="level-heading">
-        <div><h2 class="section-title">Choose your challenge</h2><p class="section-sub">Complete a level to unlock the next one.</p></div>
-        <div class="small-label" id="homeProgress">0 / 20 COMPLETED</div>
-      </div>
-      <div class="level-grid" id="levelGrid"></div>
-    </div>
+ <div class="container">
+  <header class="topbar"><div class="brand"><div class="brand-icon">🥗</div> NUTRI<span>PLATE</span></div><div class="small-label">THE LOST RECIPE · AN ADVENTURE</div></header>
+  <div class="hero">
+   <div><div class="small-label">A 20-LEVEL NUTRITION ADVENTURE</div><h1>The Lost<br><span>Nutri-Plate.</span></h1>
+    <p>The legendary Nutri-Plate has shattered. Its five magical components are scattered across mysterious worlds. Explore, solve challenges, collect ingredients and rebuild the plate!</p>
+    <button class="btn btn-primary" onclick="scrollToLevels()">CONTINUE ADVENTURE ↗</button>
+    <div class="inventory" id="homeInventory"></div>
+   </div>
+   <div class="hero-art"><div class="hero-tag">MISSION: REBUILD THE PLATE</div><div class="hero-plate">🥦 🍅 🥕</div><div class="hero-caption">5 WORLDS · 20 CHALLENGES</div></div>
   </div>
-  <footer class="footer">NUTRIPLATE · A GRADE 9 NUTRITION LEARNING GAME</footer>
+  <div class="feature-grid">
+   <div class="feature"><div class="feature-icon">🗺️</div><h3>Explore five worlds</h3><p>Every world has its own theme, story and mini-games.</p></div>
+   <div class="feature"><div class="feature-icon">🧩</div><h3>Play different games</h3><p>Platformers, puzzles, memory, sorting, arcade challenges and more.</p></div>
+   <div class="feature"><div class="feature-icon">🍽️</div><h3>Rebuild the Nutri-Plate</h3><p>Collect the five components, then create your final balanced plate.</p></div>
+  </div>
+  <div class="section-title">Your adventure map</div><p class="section-sub" id="homeProgress">0 / 20 challenges completed</p>
+  <div class="world-grid" id="worldGrid"></div>
+  <div class="section-title">All challenges</div><p class="section-sub">Complete a challenge to unlock the next one. Your progress and points are saved on this device.</p>
+  <div class="level-grid" id="levelGrid"></div>
+ </div><footer class="footer">NUTRIPLATE · LEARN · EXPLORE · BUILD · BALANCE</footer>
 </section>
 
-<!-- GAME -->
 <section id="gameScreen" class="screen hidden">
-  <div class="container">
-    <header class="game-top">
-      <button class="btn btn-secondary" onclick="goHome()">← EXIT</button>
-      <div class="brand"><div class="brand-icon">🥗</div> NUTRI<span>PLATE</span></div>
-      <div class="game-progress"><small id="progressText">LEVEL 1 / 20</small><div class="progress-line"><div id="progressFill" style="width:5%"></div></div></div>
-    </header>
-
-    <div class="game-layout">
-      <div class="panel">
-        <div class="case-tag" id="stageTag">STAGE 01 · FOUNDATIONS</div>
-        <h2 id="levelTitle">The Iron Challenge</h2>
-        <p class="panel-description">Read the case carefully. Select foods that provide the required nutrients.</p>
-        <div class="case-box"><p id="caseText"></p></div>
-        <div class="small-label">YOUR NUTRIENT TARGETS</div>
-        <div class="target-list" id="targetList"></div>
-        <div class="stats">
-          <div class="stat"><small>FOOD BUDGET</small><strong id="budgetText">12 pts</strong></div>
-          <div class="stat"><small>FOODS SELECTED</small><strong id="countText">0 / 6</strong></div>
-        </div>
-        <div class="small-label">CHOOSE A FOOD GROUP</div>
-        <div class="food-groups" id="groupButtons"></div>
-        <div class="food-grid" id="foodGrid"></div>
-      </div>
-
-      <div class="panel">
-        <h2>Your Nutri-Plate</h2>
-        <p class="panel-description">Your selected foods will appear inside this plate.</p>
-        <div class="plate-wrap">
-          <div class="plate" id="plate">
-            <div class="plate-empty">Choose foods from the left to build your plate.</div>
-          </div>
-        </div>
-        <div class="small-label">NUTRI-METER</div>
-        <div id="meters"></div>
-        <div id="feedback" class="feedback hidden"></div>
-        <div class="plate-actions">
-          <button class="btn btn-secondary" onclick="clearPlate()">CLEAR PLATE</button>
-          <button class="btn btn-primary" onclick="checkPlate()">CHECK PLATE ✓</button>
-        </div>
-      </div>
+ <div class="container">
+  <header class="game-top">
+   <button class="btn btn-secondary" onclick="goHome()">← MAP</button>
+   <div class="brand"><div class="brand-icon">🥗</div> NUTRI<span>PLATE</span></div>
+   <div class="game-progress"><small id="progressText">LEVEL 1 / 20</small><div class="progress-line"><div id="progressFill" style="width:5%"></div></div></div>
+  </header>
+  <div class="game-layout">
+   <div class="panel">
+    <div class="case-tag" id="stageTag">WORLD 1 · THE FORGOTTEN GARDEN</div>
+    <h2 id="levelTitle">The Garden Gate</h2><p class="panel-description" id="modeName">MINI-GAME</p>
+    <div class="case-box"><p id="caseText"></p></div>
+    <div class="stats">
+     <div class="stat"><small>POINTS LEFT</small><strong id="pointsText">100</strong></div>
+     <div class="stat"><small>LEVEL</small><strong id="levelStat">1/20</strong></div>
+     <div class="stat"><small>RELICS</small><strong id="relicText">0/5</strong></div>
     </div>
+    <div class="small-label">WORLD INVENTORY</div><div class="inventory" id="inventory"></div>
+    <div id="leftExtra"></div>
+    <div id="feedback" class="feedback hidden"></div>
+   </div>
+   <div class="panel">
+    <h2 id="gameHeading">Challenge</h2><p class="panel-description" id="gameDescription">Complete the challenge to continue.</p>
+    <div class="game-area" id="gameArea"></div>
+    <div class="plate-actions" style="display:flex;gap:9px;margin-top:14px">
+     <button class="btn btn-secondary" onclick="resetMiniGame()">RESTART LEVEL</button>
+     <button class="btn btn-primary" id="actionButton" onclick="checkMiniGame()">CHECK ✓</button>
+    </div>
+   </div>
   </div>
+ </div>
 </section>
 
-<!-- RESULT -->
-<section id="resultScreen" class="screen hidden">
-  <div class="container">
-    <div class="result-card">
-      <div class="result-icon" id="resultIcon">🏆</div>
-      <div class="small-label">CHALLENGE COMPLETE</div>
-      <h1 id="resultTitle">Level completed!</h1>
-      <div class="result-stars" id="resultStars">★★★</div>
-      <p id="resultMessage"></p>
-      <div class="result-buttons">
-        <button class="btn btn-secondary" onclick="goHome()">LEVELS</button>
-        <button class="btn btn-primary" id="nextButton" onclick="nextLevel()">NEXT LEVEL →</button>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="resultScreen" class="screen hidden"><div class="container"><div class="result-card">
+ <div class="result-icon" id="resultIcon">🏆</div><div class="small-label">CHALLENGE COMPLETE</div><h1 id="resultTitle">Relic recovered!</h1>
+ <div class="result-stars" id="resultStars">★★★</div><p id="resultMessage"></p><div id="resultInventory" class="inventory" style="justify-content:center"></div>
+ <div class="result-buttons"><button class="btn btn-secondary" onclick="goHome()">ADVENTURE MAP</button><button class="btn btn-primary" id="nextButton" onclick="nextLevel()">NEXT CHALLENGE →</button></div>
+ </div></div></section>
+
+<div id="storyModal" class="modal-backdrop hidden"><div class="modal"><div class="small-label" id="modalEyebrow">STORY</div><h2 id="modalTitle">A new world awaits</h2><p id="modalText"></p><button class="btn btn-primary" onclick="closeStory()">LET'S GO →</button></div></div>
 
 <script>
-const levels = [
-{
-title:"The Iron Challenge",stage:"FOUNDATIONS",
-case:"A student has a diet that contains very little iron. Build a plate containing iron-rich foods. Include vitamin C to help the body absorb non-haem iron from plant foods.",
-targets:["Iron","Vitamin C"],budget:12,
-foods:["spinach","lentils","guava","orange","chickpeas","tomato"]
-},
-{
-title:"Strong Bones",stage:"FOUNDATIONS",
-case:"A growing teenager needs nutrients for healthy bones and teeth. Build a plate that supplies calcium and vitamin D, which helps the body absorb calcium.",
-targets:["Calcium","Vitamin D"],budget:13,
-foods:["milk","curd","paneer","fortifiedMilk","egg","mushroom"]
-},
-{
-title:"The Vision Mission",stage:"FOUNDATIONS",
-case:"Vitamin A is important for normal vision, especially in dim light. Build a plate with vitamin A-rich foods and include a source of healthy fat to support its absorption.",
-targets:["Vitamin A","Healthy Fats"],budget:12,
-foods:["carrot","sweetPotato","spinach","egg","almonds","milk"]
-},
-{
-title:"The Immunity Plate",stage:"FOUNDATIONS",
-case:"A student needs a varied diet containing vitamin C and zinc. Both nutrients support the normal functioning of the immune system.",
-targets:["Vitamin C","Zinc"],budget:13,
-foods:["guava","orange","capsicum","pumpkinSeeds","chickpeas","curd"]
-},
-{
-title:"The Vegetarian Challenge",stage:"FOUNDATIONS",
-case:"A vegetarian student needs sources of iron and vitamin B12. Plant foods can provide iron, while fortified foods and dairy products can provide vitamin B12.",
-targets:["Iron","Vitamin B12"],budget:14,
-foods:["lentils","spinach","fortifiedMilk","milk","paneer","chickpeas"]
-},
-{
-title:"Energy Release",stage:"NUTRIENT MASTERY",
-case:"The body uses vitamin B1 (thiamine) to help release energy from food. Magnesium also supports many enzyme reactions. Build a suitable plate.",
-targets:["Vitamin B1","Magnesium"],budget:13,
-foods:["oats","brownRice","almonds","pumpkinSeeds","lentils","banana"]
-},
-{
-title:"Dairy-Free Calcium",stage:"NUTRIENT MASTERY",
-case:"A student avoids dairy products and needs alternative calcium sources. Include calcium-rich non-dairy foods and vitamin D sources.",
-targets:["Calcium","Vitamin D"],budget:14,
-foods:["fortifiedSoy","spinach","almonds","tofu","mushroom","fortifiedMilk"]
-},
-{
-title:"The Zinc and Magnesium Mission",stage:"NUTRIENT MASTERY",
-case:"A student needs a diet containing zinc for growth and tissue repair, along with magnesium for muscle and nerve function.",
-targets:["Zinc","Magnesium"],budget:13,
-foods:["pumpkinSeeds","chickpeas","almonds","oats","beans","brownRice"]
-},
-{
-title:"Healthy Cell Growth",stage:"NUTRIENT MASTERY",
-case:"Folate is needed for the formation of new cells. Vitamin K plays an important role in normal blood clotting. Select foods that supply both.",
-targets:["Folate","Vitamin K"],budget:12,
-foods:["spinach","broccoli","lentils","beans","peas","capsicum"]
-},
-{
-title:"The Omega-3 Challenge",stage:"NUTRIENT MASTERY",
-case:"Omega-3 fatty acids are important components of cell membranes. Build a plate with suitable sources of omega-3 fats.",
-targets:["Omega-3","Healthy Fats"],budget:14,
-foods:["fish","walnuts","flaxSeeds","chiaSeeds","oats","broccoli"]
-},
-{
-title:"Potassium Power",stage:"ADVANCED CHALLENGES",
-case:"Potassium helps maintain fluid balance and supports normal muscle and nerve function. Include potassium-rich foods and a source of vitamin C.",
-targets:["Potassium","Vitamin C"],budget:13,
-foods:["banana","potato","spinach","orange","guava","tomato"]
-},
-{
-title:"Protein Builder",stage:"ADVANCED CHALLENGES",
-case:"A student needs a balanced meal with protein for growth and tissue repair. Include a variety of protein sources and foods that provide vitamin B12.",
-targets:["Protein","Vitamin B12"],budget:14,
-foods:["egg","fish","milk","paneer","lentils","fortifiedMilk"]
-},
-{
-title:"The Antioxidant Plate",stage:"ADVANCED CHALLENGES",
-case:"Vitamin E acts as an antioxidant, helping protect cells from damage. Vitamin C also acts as an antioxidant. Select foods containing both.",
-targets:["Vitamin E","Vitamin C"],budget:13,
-foods:["almonds","sunflowerSeeds","guava","orange","capsicum","broccoli"]
-},
-{
-title:"Thyroid Support",stage:"ADVANCED CHALLENGES",
-case:"Iodine is needed by the thyroid gland to make thyroid hormones. Include an iodine source and foods that provide selenium.",
-targets:["Iodine","Selenium"],budget:13,
-foods:["iodisedSalt","fish","egg","milk","sunflowerSeeds","brownRice"]
-},
-{
-title:"The Wholegrain Challenge",stage:"ADVANCED CHALLENGES",
-case:"Whole grains provide fibre and B vitamins. Build a plate containing wholegrain foods and a source of iron.",
-targets:["Fibre","Iron"],budget:13,
-foods:["oats","brownRice","wholeRoti","lentils","spinach","beans"]
-},
-{
-title:"Healthy Blood",stage:"EXPERT",
-case:"Iron is needed to make haemoglobin. Vitamin B12 and folate are also important for normal red blood cell formation. Select foods that provide these nutrients.",
-targets:["Iron","Vitamin B12","Folate"],budget:15,
-foods:["spinach","lentils","egg","fortifiedMilk","beans","broccoli"]
-},
-{
-title:"The Muscle Function Mission",stage:"EXPERT",
-case:"Calcium and magnesium both contribute to normal muscle function. Build a plate containing sources of both nutrients.",
-targets:["Calcium","Magnesium"],budget:14,
-foods:["milk","curd","almonds","spinach","pumpkinSeeds","fortifiedSoy"]
-},
-{
-title:"The Complete Plant Plate",stage:"EXPERT",
-case:"Create a plant-based plate that provides protein, iron and vitamin C. Vitamin C helps improve the absorption of non-haem iron.",
-targets:["Protein","Iron","Vitamin C"],budget:15,
-foods:["lentils","chickpeas","beans","spinach","guava","capsicum"]
-},
-{
-title:"The Balanced Nutrient Test",stage:"EXPERT",
-case:"This challenge requires a combination of calcium, vitamin A, vitamin C and protein. Choose a variety of foods to meet all four targets.",
-targets:["Calcium","Vitamin A","Vitamin C","Protein"],budget:17,
-foods:["milk","carrot","spinach","guava","egg","paneer","broccoli"]
-},
-{
-title:"The Ultimate Nutri-Plate",stage:"FINAL BOSS",
-case:"Your final challenge! Build a varied plate that provides iron, calcium, vitamin C and protein. Choose foods from several groups and make every choice count.",
-targets:["Iron","Calcium","Vitamin C","Protein"],budget:18,
-foods:["spinach","lentils","milk","paneer","guava","egg","chickpeas","broccoli"]
-}
-];
-
-const foods = {
-spinach:{name:"Spinach",emoji:"🥬",group:"Vegetables",cost:2,n:["Iron","Vitamin A","Folate","Vitamin K","Magnesium","Calcium"]},
-carrot:{name:"Carrot",emoji:"🥕",group:"Vegetables",cost:2,n:["Vitamin A","Fibre"]},
-broccoli:{name:"Broccoli",emoji:"🥦",group:"Vegetables",cost:2,n:["Vitamin C","Vitamin K","Folate","Calcium","Fibre"]},
-tomato:{name:"Tomato",emoji:"🍅",group:"Vegetables",cost:1,n:["Vitamin C","Potassium"]},
-sweetPotato:{name:"Sweet Potato",emoji:"🍠",group:"Vegetables",cost:2,n:["Vitamin A","Potassium","Fibre"]},
-capsicum:{name:"Capsicum",emoji:"🫑",group:"Vegetables",cost:2,n:["Vitamin C","Folate"]},
-potato:{name:"Potato",emoji:"🥔",group:"Vegetables",cost:1,n:["Potassium","Vitamin C"]},
-banana:{name:"Banana",emoji:"🍌",group:"Fruits",cost:1,n:["Potassium","Magnesium","Vitamin B6"]},
-guava:{name:"Guava",emoji:"🍈",group:"Fruits",cost:2,n:["Vitamin C","Fibre","Folate"]},
-orange:{name:"Orange",emoji:"🍊",group:"Fruits",cost:2,n:["Vitamin C","Folate"]},
-papaya:{name:"Papaya",emoji:"🍈",group:"Fruits",cost:2,n:["Vitamin A","Vitamin C"]},
-lentils:{name:"Lentils",emoji:"🫘",group:"Protein",cost:2,n:["Iron","Protein","Folate","Magnesium","Fibre"]},
-chickpeas:{name:"Chickpeas",emoji:"🫘",group:"Protein",cost:2,n:["Protein","Iron","Zinc","Magnesium","Folate","Fibre"]},
-beans:{name:"Beans",emoji:"🫘",group:"Protein",cost:2,n:["Protein","Iron","Folate","Fibre","Magnesium"]},
-peas:{name:"Green Peas",emoji:"🫛",group:"Protein",cost:2,n:["Protein","Folate","Vitamin K","Fibre"]},
-egg:{name:"Egg",emoji:"🥚",group:"Protein",cost:2,n:["Protein","Vitamin B12","Vitamin D","Vitamin A","Selenium"]},
-fish:{name:"Fish",emoji:"🐟",group:"Protein",cost:3,n:["Protein","Vitamin B12","Vitamin D","Omega-3","Selenium","Iodine"]},
-chicken:{name:"Chicken",emoji:"🍗",group:"Protein",cost:3,n:["Protein","Vitamin B12","Zinc"]},
-milk:{name:"Milk",emoji:"🥛",group:"Dairy",cost:2,n:["Calcium","Protein","Vitamin B12","Vitamin B2"]},
-curd:{name:"Curd",emoji:"🥣",group:"Dairy",cost:2,n:["Calcium","Protein","Vitamin B12"]},
-paneer:{name:"Paneer",emoji:"🧀",group:"Dairy",cost:3,n:["Calcium","Protein","Vitamin B12"]},
-fortifiedMilk:{name:"Fortified Milk",emoji:"🥛",group:"Dairy",cost:3,n:["Calcium","Vitamin D","Vitamin B12","Protein"]},
-oats:{name:"Oats",emoji:"🥣",group:"Grains",cost:2,n:["Vitamin B1","Magnesium","Fibre","Iron","Protein"]},
-brownRice:{name:"Brown Rice",emoji:"🍚",group:"Grains",cost:2,n:["Vitamin B1","Magnesium","Fibre"]},
-wholeRoti:{name:"Whole-wheat Roti",emoji:"🫓",group:"Grains",cost:2,n:["Fibre","Iron","Vitamin B1","Magnesium"]},
-almonds:{name:"Almonds",emoji:"🌰",group:"Nuts & Seeds",cost:2,n:["Vitamin E","Magnesium","Calcium","Healthy Fats","Protein"]},
-pumpkinSeeds:{name:"Pumpkin Seeds",emoji:"🎃",group:"Nuts & Seeds",cost:2,n:["Zinc","Magnesium","Iron","Protein","Healthy Fats"]},
-walnuts:{name:"Walnuts",emoji:"🌰",group:"Nuts & Seeds",cost:3,n:["Omega-3","Healthy Fats","Magnesium"]},
-flaxSeeds:{name:"Flax Seeds",emoji:"🌱",group:"Nuts & Seeds",cost:2,n:["Omega-3","Fibre","Healthy Fats"]},
-chiaSeeds:{name:"Chia Seeds",emoji:"🌱",group:"Nuts & Seeds",cost:2,n:["Omega-3","Fibre","Calcium","Magnesium"]},
-sunflowerSeeds:{name:"Sunflower Seeds",emoji:"🌻",group:"Nuts & Seeds",cost:2,n:["Vitamin E","Selenium","Magnesium","Healthy Fats"]},
-fortifiedSoy:{name:"Fortified Soy Milk",emoji:"🧃",group:"Dairy Alternatives",cost:3,n:["Calcium","Vitamin D","Protein"]},
-tofu:{name:"Tofu",emoji:"⬜",group:"Dairy Alternatives",cost:2,n:["Calcium","Protein","Iron"]},
-mushroom:{name:"Mushroom",emoji:"🍄",group:"Vegetables",cost:2,n:["Vitamin D","Selenium"]},
-iodisedSalt:{name:"Iodised Salt",emoji:"🧂",group:"Other",cost:1,n:["Iodine"]}
+const foods={
+ spinach:{name:"Spinach",emoji:"🥬",group:"Vegetables",cost:5,n:{Iron:2.7,"Vitamin A":469,Folate:194,"Vitamin K":483,Magnesium:79,Calcium:99}},
+ carrot:{name:"Carrot",emoji:"🥕",group:"Vegetables",cost:4,n:{"Vitamin A":835,Fibre:2.8}},
+ broccoli:{name:"Broccoli",emoji:"🥦",group:"Vegetables",cost:5,n:{"Vitamin C":89,"Vitamin K":102,Folate:63,Calcium:47,Fibre:2.6}},
+ tomato:{name:"Tomato",emoji:"🍅",group:"Vegetables",cost:3,n:{"Vitamin C":14,Potassium:237}},
+ sweetPotato:{name:"Sweet Potato",emoji:"🍠",group:"Vegetables",cost:4,n:{"Vitamin A":709,Potassium:337,Fibre:3}},
+ capsicum:{name:"Capsicum",emoji:"🫑",group:"Vegetables",cost:4,n:{"Vitamin C":80,Folate:46}},
+ potato:{name:"Potato",emoji:"🥔",group:"Vegetables",cost:3,n:{Potassium:421,"Vitamin C":20}},
+ banana:{name:"Banana",emoji:"🍌",group:"Fruits",cost:3,n:{Potassium:358,Magnesium:27,"Vitamin B6":.4,Fibre:2.6}},
+ guava:{name:"Guava",emoji:"🍈",group:"Fruits",cost:5,n:{"Vitamin C":228,Fibre:5.4,Folate:49}},
+ orange:{name:"Orange",emoji:"🍊",group:"Fruits",cost:4,n:{"Vitamin C":53,Folate:30}},
+ papaya:{name:"Papaya",emoji:"🍈",group:"Fruits",cost:4,n:{"Vitamin A":47,"Vitamin C":61}},
+ lentils:{name:"Lentils",emoji:"🫘",group:"Protein",cost:5,n:{Iron:3.3,Protein:9,Folate:181,Magnesium:36,Fibre:7.9}},
+ chickpeas:{name:"Chickpeas",emoji:"🫘",group:"Protein",cost:5,n:{Protein:8.9,Iron:2.9,Zinc:1.5,Magnesium:48,Folate:172,Fibre:7.6}},
+ beans:{name:"Beans",emoji:"🫘",group:"Protein",cost:4,n:{Protein:8.7,Iron:2.1,Folate:33,Fibre:6.4,Magnesium:25}},
+ peas:{name:"Green Peas",emoji:"🫛",group:"Protein",cost:4,n:{Protein:5.4,Folate:65,"Vitamin K":24,Fibre:5.1}},
+ egg:{name:"Egg",emoji:"🥚",group:"Protein",cost:5,n:{Protein:6.3,"Vitamin B12":.6,"Vitamin D":1.1,"Vitamin A":80,Selenium:15}},
+ fish:{name:"Fish",emoji:"🐟",group:"Protein",cost:7,n:{Protein:22,"Vitamin B12":2.4,"Vitamin D":10,"Omega-3":1.2,Selenium:40,Iodine:30}},
+ chicken:{name:"Chicken",emoji:"🍗",group:"Protein",cost:7,n:{Protein:27,"Vitamin B12":.3,Zinc:1}},
+ milk:{name:"Milk",emoji:"🥛",group:"Dairy",cost:5,n:{Calcium:120,Protein:3.3,"Vitamin B12":.5,"Vitamin B2":.2}},
+ curd:{name:"Curd",emoji:"🥣",group:"Dairy",cost:4,n:{Calcium:110,Protein:3.5,"Vitamin B12":.4}},
+ paneer:{name:"Paneer",emoji:"🧀",group:"Dairy",cost:7,n:{Calcium:200,Protein:18,"Vitamin B12":.8}},
+ fortifiedMilk:{name:"Fortified Milk",emoji:"🥛",group:"Dairy",cost:7,n:{Calcium:120,"Vitamin D":2.5,"Vitamin B12":.5,Protein:3.3}},
+ oats:{name:"Oats",emoji:"🥣",group:"Grains",cost:4,n:{"Vitamin B1":.46,Magnesium:27,Fibre:1.7,Iron:1.4,Protein:2.5}},
+ brownRice:{name:"Brown Rice",emoji:"🍚",group:"Grains",cost:4,n:{"Vitamin B1":.1,Magnesium:44,Fibre:1.8}},
+ wholeRoti:{name:"Whole-wheat Roti",emoji:"🫓",group:"Grains",cost:4,n:{Fibre:3,Iron:1.5,"Vitamin B1":.2,Magnesium:25}},
+ almonds:{name:"Almonds",emoji:"🌰",group:"Nuts & Seeds",cost:5,n:{"Vitamin E":7.3,Magnesium:76,Calcium:76,"Healthy Fats":14,Protein:6}},
+ pumpkinSeeds:{name:"Pumpkin Seeds",emoji:"🌱",group:"Nuts & Seeds",cost:5,n:{Zinc:2.2,Magnesium:150,Iron:2.5,Protein:9,"Healthy Fats":13}},
+ walnuts:{name:"Walnuts",emoji:"🌰",group:"Nuts & Seeds",cost:6,n:{"Omega-3":2.5,"Healthy Fats":18,Magnesium:45}},
+ flaxSeeds:{name:"Flax Seeds",emoji:"🌱",group:"Nuts & Seeds",cost:4,n:{"Omega-3":2.3,Fibre:2.8,"Healthy Fats":4}},
+ chiaSeeds:{name:"Chia Seeds",emoji:"🌱",group:"Nuts & Seeds",cost:5,n:{"Omega-3":2.5,Fibre:4.1,Calcium:76,Magnesium:40}},
+ sunflowerSeeds:{name:"Sunflower Seeds",emoji:"🌻",group:"Nuts & Seeds",cost:5,n:{"Vitamin E":7.4,Selenium:15,Magnesium:91,"Healthy Fats":14}},
+ fortifiedSoy:{name:"Fortified Soy Milk",emoji:"🧃",group:"Alternatives",cost:7,n:{Calcium:120,"Vitamin D":2.5,Protein:3}},
+ tofu:{name:"Tofu",emoji:"⬜",group:"Alternatives",cost:5,n:{Calcium:350,Protein:8,Iron:5}},
+ mushroom:{name:"Mushroom",emoji:"🍄",group:"Vegetables",cost:4,n:{"Vitamin D":1,Selenium:9}},
+ iodisedSalt:{name:"Iodised Salt",emoji:"🧂",group:"Other",cost:2,n:{Iodine:45}}
 };
-
-let currentLevel=0;
-let selected=[];
-let activeGroup="All";
-let unlocked=Number(localStorage.getItem("nutriUnlocked")||1);
-let completed=JSON.parse(localStorage.getItem("nutriCompleted")||"{}");
-let stars=JSON.parse(localStorage.getItem("nutriStars")||"{}");
-
-function showScreen(id){
-  ["homeScreen","gameScreen","resultScreen"].forEach(s=>document.getElementById(s).classList.add("hidden"));
-  document.getElementById(id).classList.remove("hidden");
-  window.scrollTo(0,0);
+const worlds=[
+ {name:"The Forgotten Garden",icon:"🌿",relic:"Plate Base",relicIcon:"⭕",story:"The garden gate is sealed. Its keeper will only let you pass if you prove you can recognise the foods that belong in a balanced meal."},
+ {name:"The Mineral Mines",icon:"💎",relic:"Nutrient Core",relicIcon:"💠",story:"Deep below the garden, glowing crystals have lost their power. Discover the foods that supply important vitamins and minerals to awaken the mine."},
+ {name:"Energy City",icon:"⚡",relic:"Energy Chamber",relicIcon:"🔋",story:"The city's energy network has shut down. Restore it by solving challenges about energy, growth and the nutrients that help the body work."},
+ {name:"The Hidden Valley",icon:"🌌",relic:"Balance Ring",relicIcon:"🟣",story:"The valley changes its rules every day. Adapt to special food requirements and show that a balanced meal can take many forms."},
+ {name:"The Final Fortress",icon:"🏰",relic:"Master Seal",relicIcon:"🔱",story:"The fortress guards the final recipe. Use everything you have learned to recover the last seal and rebuild the legendary Nutri-Plate."}
+];
+const levels=[
+ {title:"The Garden Gate",mode:"sort",world:0,desc:"Sort foods into their correct groups.",case:"The garden keeper has mixed up the food crates. Sort each food into its correct food group to open the gate.",goal:6,items:["spinach","banana","lentils","milk","oats","almonds"],answers:["Vegetables","Fruits","Protein","Dairy","Grains","Nuts & Seeds"],relic:null},
+ {title:"The Forgotten Recipe",mode:"memory",world:0,desc:"Find the matching food and nutrient cards.",case:"A recipe book has lost its pairs. Match each food clue with the nutrient it is known to provide.",pairs:[["🥬 Spinach","Iron"],["🥛 Milk","Calcium"],["🍊 Orange","Vitamin C"]]},
+ {title:"Platform Path",mode:"platform",world:0,desc:"Use the arrow keys or buttons to collect the garden tokens and reach the portal.",case:"The garden's first relic is floating beyond a series of platforms. Collect all three food tokens, then reach the glowing portal.",relic:0},
+ {title:"The Missing Plate",mode:"plate",world:0,desc:"Build a plate that meets the nutrient amounts shown by the Nutri-Meter.",case:"The garden keeper gives you a plate with a simple mission: include a source of protein, iron and vitamin C. Food values are approximate per serving.",targets:{Protein:8,Iron:2, "Vitamin C":30},foods:["lentils","chickpeas","spinach","guava","orange","egg","broccoli","tomato"],budget:22},
+ {title:"Crystal Clues",mode:"quiz",world:1,desc:"Solve three clues to activate the mine crystals.",case:"Three crystals are dark. Answer the clues about nutrients to bring them back to life.",questions:[["Which mineral is important for healthy bones and teeth?",["Iron","Calcium","Iodine"],1],["Which vitamin helps the body absorb iron from plant foods?",["Vitamin C","Vitamin D","Vitamin K"],0],["Which nutrient is important for normal vision?",["Vitamin A","Vitamin B1","Vitamin E"],0]]},
+ {title:"Crystal Maze",mode:"maze",world:1,desc:"Choose the correct route through the mine.",case:"Only the tunnel marked with a calcium-rich food leads to the next chamber. Choose the right path at each junction.",questions:[["Choose a calcium source",["Milk","Orange","Rice"],0],["Choose another calcium source",["Almonds","Tomato","Banana"],0],["Choose a fortified alternative",["Fortified soy milk","Apple juice","Plain water"],0]]},
+ {title:"Catch the Nutrients",mode:"catch",world:1,desc:"Tap foods that contain vitamin C. Avoid the decoys.",case:"The mine's crystal catcher is malfunctioning. Collect four vitamin-C-rich foods from the choices. You need four correct catches.",goal:4,items:["guava","orange","capsicum","broccoli","milk","rice","egg","almonds"],good:["guava","orange","capsicum","broccoli"]},
+ {title:"The Nutrition Lab",mode:"experiment",world:1,desc:"Choose the combination that helps iron absorption.",case:"A lab experiment needs a plant source of iron paired with vitamin C. Select a useful combination.",options:[["Spinach + Orange",true],["Milk + Rice",false],["Banana + Curd",false],["Carrot + Oats",false]]},
+ {title:"Power the City",mode:"recipe",world:2,desc:"Choose ingredients for a meal containing carbohydrates, protein and fruit or vegetables.",case:"The city's power station needs a meal combination. Choose one grain, one protein food and one fruit or vegetable.",slots:["Grains","Protein","Fruit or vegetable"],options:["oats","brownRice","wholeRoti","lentils","chickpeas","egg","banana","guava","spinach","tomato"]},
+ {title:"The 100-Point Market",mode:"shop",world:2,desc:"Shop for three different food groups without exceeding your remaining points.",case:"The market has a strict budget. Buy three foods from three different food groups. Your campaign points are shared across every level, so choose carefully.",goal:3,foods:["banana","tomato","oats","lentils","milk","almonds","guava","egg"],budget:100},
+ {title:"Repair the Generator",mode:"sequence",world:2,desc:"Put the nutrition steps in a sensible order.",case:"The generator's instruction cards are scrambled. Arrange the steps for building a balanced meal in the correct order.",steps:["Read the meal challenge","Choose a variety of food groups","Check nutrient amounts","Place foods on the plate"],answer:[0,1,2,3]},
+ {title:"Beat the Clock",mode:"timed",world:2,desc:"Answer three quick nutrition questions.",case:"The city clock is ticking. Answer all three questions before time runs out.",time:35,questions:[["Which food group is a major source of carbohydrates?",["Grains","Dairy","Nuts"],0],["Which nutrient helps build and repair body tissues?",["Protein","Vitamin C","Water"],0],["Which mineral supports normal muscle and nerve function?",["Potassium","Iodine","Iron"],0]]},
+ {title:"The Restricted Kitchen",mode:"restriction",world:3,desc:"Build a dairy-free plate using the available foods.",case:"The valley kitchen is dairy-free. Choose foods that provide calcium and protein without using dairy products. Food values are approximate per serving.",targets:{Calcium:100,Protein:8},foods:["fortifiedSoy","tofu","almonds","chickpeas","spinach","broccoli","milk","paneer"],forbidden:["milk","paneer"],budget:25},
+ {title:"Spot the Mistake",mode:"spot",world:3,desc:"Find the two foods that do not fit the stated dairy-free meal.",case:"A meal planner accidentally added two dairy foods to a dairy-free menu. Identify both mistakes.",items:["🥛 Milk","🥬 Spinach","🧀 Paneer","🫘 Chickpeas","🍊 Orange"],answers:[0,2]},
+ {title:"Food Connect",mode:"connect",world:3,desc:"Match each food with its nutrient clue.",case:"The valley's bridge is made of matching tiles. Connect each food to the nutrient clue that best fits.",pairs:[["🥕 Carrot","Vitamin A"],["🍊 Orange","Vitamin C"],["🥛 Milk","Calcium"],["🥚 Egg","Protein"]]},
+ {title:"Valley Survival Pack",mode:"pack",world:3,desc:"Pack a varied set of foods for a long journey. Choose four different food groups.",case:"You are crossing the valley. Pack four foods from four different groups. Keep the choices varied and within your campaign points.",goal:4,foods:["oats","banana","lentils","milk","spinach","almonds","egg","guava"],budget:100},
+ {title:"Nutrition Crossword",mode:"word",world:4,desc:"Solve three short nutrition word clues.",case:"The fortress door is covered in word locks. Solve all three clues to unlock it.",questions:[["A mineral needed for haemoglobin. (4 letters)",["IRON","ZINC","SALT"],0],["A vitamin found in citrus fruits. (7 letters)",["VITAMINC","VITAMINA","VITAMIND"],0],["A nutrient used for growth and tissue repair. (7 letters)",["PROTEIN","FIBRE","STARCH"],0]]},
+ {title:"Rapid Fire",mode:"rapid",world:4,desc:"Complete a fast sequence of food and nutrient questions.",case:"The fortress sentries are testing your speed. Answer all four questions correctly to pass.",questions:[["Which is a whole grain?",["Oats","Candy","Butter"],0],["Which food is a source of omega-3?",["Walnuts","White sugar","Salt"],0],["Which vitamin is linked to normal blood clotting?",["Vitamin K","Vitamin C","Vitamin B1"],0],["Which food contains protein?",["Chickpeas","Orange","Tomato"],0]]},
+ {title:"The Relic Guardian",mode:"boss",world:4,desc:"Complete three different mini-rounds to earn the final seal.",case:"The guardian challenges you to identify a food group, solve a nutrient clue and choose a useful food pairing.",rounds:[["Which group do lentils belong to?",["Protein","Fruit","Dairy"],0],["Which vitamin helps iron absorption?",["Vitamin C","Vitamin D","Vitamin E"],0],["Which pairing combines plant iron and vitamin C?",["Lentils + Guava","Milk + Rice","Banana + Oats"],0]]},
+ {title:"The Final Ingredient Hunt",mode:"hunt",world:4,desc:"Select four foods that contribute to a varied final plate.",case:"The recipe's final ingredient list has vanished. Choose four foods from at least three groups. This is the last preparation before the final build.",goal:4,foods:["spinach","lentils","milk","guava","oats","egg","broccoli","almonds"],budget:100},
+ {title:"Rebuild the Nutri-Plate",mode:"final",world:4,desc:"Use your collected relics and remaining points to build the legendary plate.",case:"All five relics have been recovered. Now rebuild the Nutri-Plate: choose a varied combination of foods, stay within your remaining campaign points and meet the nutrient amounts shown by the Nutri-Meter. Values are approximate per serving.",targets:{Protein:12,Iron:3,"Vitamin C":35,Calcium:100},foods:["spinach","lentils","milk","paneer","guava","egg","chickpeas","broccoli","oats","almonds","tofu","orange"],budget:100}
+];
+const nutrientNames=["Protein","Iron","Vitamin C","Calcium","Vitamin A","Fibre","Potassium","Magnesium"];
+let currentLevel=0,selected=[],points=Number(localStorage.getItem("nutriCampaignPoints")||100),unlocked=Number(localStorage.getItem("nutriUnlockedV2")||1),completed=JSON.parse(localStorage.getItem("nutriCompletedV2")||"{}"),relics=JSON.parse(localStorage.getItem("nutriRelics")||"[]"),miniState={},timerId=null,seconds=0,platformLoop=null,platformKeys={},player=null,gameFinished=false;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("nutriCampaignPoints",String(points));localStorage.setItem("nutriUnlockedV2",String(unlocked));localStorage.setItem("nutriCompletedV2",JSON.stringify(completed));localStorage.setItem("nutriRelics",JSON.stringify(relics))}
+function showScreen(id){["homeScreen","gameScreen","resultScreen"].forEach(s=>$(s).classList.add("hidden"));$(id).classList.remove("hidden");window.scrollTo(0,0)}
+function scrollToLevels(){$("worldGrid").scrollIntoView({behavior:"smooth"})}
+function refundCurrentSelections(){if(gameFinished)return;let spent=selected.reduce((s,id)=>s+foods[id].cost,0);if(miniState.picked)spent+=miniState.picked.reduce((s,id)=>s+foods[id].cost,0);if(spent){points+=spent;save()}selected=[];miniState.picked=[]}
+function goHome(){refundCurrentSelections();stopLoops();renderHome();showScreen("homeScreen")}
+function stopLoops(){if(timerId){clearInterval(timerId);timerId=null}if(platformLoop){cancelAnimationFrame(platformLoop);platformLoop=null}}
+function renderHome(){
+ const count=Object.keys(completed).filter(k=>completed[k]).length;$("homeProgress").textContent=`${count} / 20 challenges completed · ${points} points remaining`;
+ $("homeInventory").innerHTML=relics.map(i=>`<span class="inventory-item">${worlds[i].relicIcon} ${worlds[i].relic}</span>`).join("")||'<span class="muted">No relics collected yet.</span>';
+ $("worldGrid").innerHTML=worlds.map((w,i)=>{let done=levels.filter((l,j)=>l.world===i&&completed[j]).length;return `<div class="world-card"><div class="world-icon">${w.icon}</div><h3>WORLD ${i+1}: ${w.name}</h3><p>${done}/4 challenges complete</p><div class="world-progress"><div style="width:${done/4*100}%"></div></div></div>`}).join("");
+ $("levelGrid").innerHTML=levels.map((l,i)=>{let done=!!completed[i],locked=i+1>unlocked;return `<button class="level-card ${done?"done":""}" ${locked?"disabled":""} onclick="startLevel(${i})"><div class="level-number">LEVEL ${String(i+1).padStart(2,"0")} · ${l.mode.toUpperCase()}</div><h3>${locked?"🔒 ":done?"✓ ":""}${l.title}</h3><p>${worlds[l.world].name}</p><div class="level-stars">${done?"★ ★ ★":locked?"LOCKED":"PLAY →"}</div></button>`}).join("");
 }
-function showLevels(){
-  showScreen("homeScreen");
-  document.getElementById("levelsSection").scrollIntoView({behavior:"smooth"});
+function showStory(worldIndex,callback){$("modalEyebrow").textContent=`WORLD ${worldIndex+1} · STORY`; $("modalTitle").textContent=worlds[worldIndex].name;$("modalText").textContent=worlds[worldIndex].story;$("storyModal").classList.remove("hidden");$("storyModal").dataset.callback=callback||""}
+function closeStory(){$("storyModal").classList.add("hidden");let cb=$("storyModal").dataset.callback;$("storyModal").dataset.callback="";if(cb==="start")renderMode()}
+function startLevel(i){stopLoops();currentLevel=i;selected=[];miniState={};gameFinished=false;showScreen("gameScreen");let l=levels[i],w=worlds[l.world];$("stageTag").textContent=`WORLD ${l.world+1} · ${w.name.toUpperCase()}`;$("levelTitle").textContent=l.title;$("modeName").textContent=l.mode.toUpperCase()+" MINI-GAME";$("caseText").textContent=l.case;$("progressText").textContent=`LEVEL ${i+1} / 20`;$("progressFill").style.width=((i+1)/20*100)+"%";$("pointsText").textContent=points;$("levelStat").textContent=`${i+1}/20`;$("relicText").textContent=`${relics.length}/5`;$("feedback").className="feedback hidden";$("inventory").innerHTML=relics.map(x=>`<span class="inventory-item">${worlds[x].relicIcon} ${worlds[x].relic}</span>`).join("")||'<span class="muted">Your relic collection is empty.</span>';$("actionButton").textContent=l.mode==="platform"?"CHECK PORTAL →":l.mode==="final"?"ACTIVATE NUTRI-PLATE →":"CHECK ✓";$("gameHeading").textContent=l.title;$("gameDescription").textContent=l.desc;if(!relics.includes(l.world)&&i%4===0)showStory(l.world,"start");else renderMode()}
+function renderMode(){stopLoops();let l=levels[currentLevel];$("leftExtra").innerHTML="";$("gameArea").innerHTML="";$("actionButton").classList.remove("hidden");
+ switch(l.mode){
+ case"sort":renderSort(l);break;case"memory":renderMemory(l);break;case"platform":renderPlatform(l);break;case"plate":case"restriction":case"final":renderPlate(l);break;case"quiz":case"maze":case"timed":case"word":case"rapid":case"boss":renderQuestions(l);break;case"catch":renderCatch(l);break;case"experiment":renderExperiment(l);break;case"recipe":renderRecipe(l);break;case"shop":case"pack":case"hunt":renderFoodPick(l);break;case"sequence":renderSequence(l);break;case"spot":renderSpot(l);break;case"connect":renderConnect(l);break;default:$("gameArea").textContent="Challenge loading...";}
 }
-function goHome(){renderLevels();showScreen("homeScreen")}
-function renderLevels(){
-  const grid=document.getElementById("levelGrid");
-  grid.innerHTML="";
-  let count=Object.keys(completed).filter(k=>completed[k]).length;
-  document.getElementById("homeProgress").textContent=count+" / 20 COMPLETED";
-  levels.forEach((l,i)=>{
-    const done=!!completed[i];
-    const locked=i+1>unlocked;
-    const card=document.createElement("button");
-    card.className="level-card"+(done?" done":"");
-    card.disabled=locked;
-    card.innerHTML=`
-      <div class="level-number">LEVEL ${String(i+1).padStart(2,"0")}</div>
-      <h3>${locked?"🔒 ":done?"✓ ":""}${l.title}</h3>
-      <p>${l.stage}</p>
-      <div class="level-stars">${done?"★".repeat(stars[i]||1):locked?"LOCKED":"PLAY →"}</div>`;
-    card.onclick=()=>startLevel(i);
-    grid.appendChild(card);
-  });
-}
-function startLevel(i){
-  currentLevel=i;selected=[];activeGroup="All";
-  const l=levels[i];
-  document.getElementById("levelTitle").textContent=l.title;
-  document.getElementById("stageTag").textContent="STAGE "+String(Math.floor(i/4)+1).padStart(2,"0")+" · "+l.stage;
-  document.getElementById("caseText").textContent=l.case;
-  document.getElementById("targetList").innerHTML=l.targets.map(t=>`<span class="target">${t}</span>`).join("");
-  document.getElementById("budgetText").textContent=l.budget+" pts";
-  document.getElementById("countText").textContent="0 / 6";
-  document.getElementById("progressText").textContent="LEVEL "+(i+1)+" / 20";
-  document.getElementById("progressFill").style.width=((i+1)/20*100)+"%";
-  document.getElementById("feedback").className="feedback hidden";
-  renderGroups();renderFoods();updatePlate();updateMeters();
-  showScreen("gameScreen");
-}
-function renderGroups(){
-  const groups=["All","Vegetables","Fruits","Protein","Dairy","Grains","Nuts & Seeds","Dairy Alternatives","Other"];
-  document.getElementById("groupButtons").innerHTML=groups.map(g=>
-    `<button class="group-btn ${g===activeGroup?"active":""}" onclick="setGroup('${g}')">${g}</button>`
-  ).join("");
-}
-function setGroup(g){activeGroup=g;renderGroups();renderFoods()}
-function renderFoods(){
-  const l=levels[currentLevel];
-  const available=l.foods.filter(id=>foods[id]&&(activeGroup==="All"||foods[id].group===activeGroup));
-  document.getElementById("foodGrid").innerHTML=available.map(id=>{
-    const f=foods[id],is=selected.includes(id);
-    return `<button class="food-card ${is?"selected":""}" onclick="toggleFood('${id}')">
-      ${is?'<span class="tick">✓</span>':""}
-      <span class="emoji">${f.emoji}</span><strong>${f.name}</strong><small>${f.cost} pts</small>
-    </button>`;
-  }).join("")||'<p style="color:#aaa;font-size:13px">No foods in this group for this challenge.</p>';
-}
-function totalCost(){return selected.reduce((sum,id)=>sum+foods[id].cost,0)}
-function toggleFood(id){
-  if(selected.includes(id)){selected=selected.filter(x=>x!==id)}
-  else{
-    if(selected.length>=6){showFeedback("You can choose up to 6 foods. Remove one to add another.","bad");return}
-    if(totalCost()+foods[id].cost>levels[currentLevel].budget){showFeedback("That would exceed your food budget. Choose a different combination.","bad");return}
-    selected.push(id);
-  }
-  document.getElementById("countText").textContent=selected.length+" / 6";
-  document.getElementById("budgetText").textContent=(levels[currentLevel].budget-totalCost())+" pts left";
-  renderFoods();updatePlate();updateMeters();
-  document.getElementById("feedback").classList.add("hidden");
-}
-function clearPlate(){
-  selected=[];document.getElementById("countText").textContent="0 / 6";
-  document.getElementById("budgetText").textContent=levels[currentLevel].budget+" pts";
-  renderFoods();updatePlate();updateMeters();
-  document.getElementById("feedback").classList.add("hidden");
-}
-function updatePlate(){
-  const plate=document.getElementById("plate");
-  if(!selected.length){plate.innerHTML='<div class="plate-empty">Choose foods from the left to build your plate.</div>';return}
-  plate.innerHTML=selected.map(id=>`<div class="plate-item" title="${foods[id].name}">${foods[id].emoji}</div>`).join("");
-}
-function nutrientPresent(n){
-  return selected.some(id=>foods[id].n.includes(n));
-}
-function updateMeters(){
-  const targets=levels[currentLevel].targets;
-  document.getElementById("meters").innerHTML=targets.map(n=>{
-    const yes=nutrientPresent(n);
-    return `<div class="meter">
-      <div class="meter-head"><span>${n}</span><span>${yes?"✓ PRESENT":"NOT YET"}</span></div>
-      <div class="meter-track"><div class="meter-fill ${yes?"good":"low"}" style="width:${yes?100:0}%"></div></div>
-    </div>`;
-  }).join("");
-}
-function showFeedback(msg,type){
-  const el=document.getElementById("feedback");
-  el.textContent=msg;el.className="feedback "+type;
-}
-function checkPlate(){
-  if(!selected.length){showFeedback("Your plate is empty! Choose some foods first.","bad");return}
-  const l=levels[currentLevel];
-  const missing=l.targets.filter(n=>!nutrientPresent(n));
-  if(missing.length){
-    showFeedback("Not quite! Your plate still needs: "+missing.join(", ")+". Look at the Nutri-Meter and try again.","bad");
-    return;
-  }
-  const groups=new Set(selected.map(id=>foods[id].group));
-  let score=groups.size>=4?3:groups.size>=3?2:1;
-  completed[currentLevel]=true;
-  stars[currentLevel]=Math.max(stars[currentLevel]||0,score);
-  unlocked=Math.max(unlocked,Math.min(20,currentLevel+2));
-  localStorage.setItem("nutriCompleted",JSON.stringify(completed));
-  localStorage.setItem("nutriStars",JSON.stringify(stars));
-  localStorage.setItem("nutriUnlocked",String(unlocked));
-  showResult(score,groups.size);
-}
-function showResult(score,groupCount){
-  document.getElementById("resultIcon").textContent=score===3?"🏆":"🎉";
-  document.getElementById("resultTitle").textContent="Level completed!";
-  document.getElementById("resultStars").textContent="★".repeat(score)+"☆".repeat(3-score);
-  document.getElementById("resultMessage").textContent=
-    "Great work! You met every nutrient target using "+selected.length+
-    " foods from "+groupCount+" food group"+(groupCount===1?"":"s")+
-    ". You have unlocked your next challenge.";
-  document.getElementById("nextButton").textContent=currentLevel===19?"BACK TO LEVELS":"NEXT LEVEL →";
-  showScreen("resultScreen");
-}
-function nextLevel(){
-  if(currentLevel===19){goHome();return}
-  startLevel(currentLevel+1);
-}
-renderLevels();
+function showFeedback(msg,type="bad"){let e=$("feedback");e.textContent=msg;e.className="feedback "+type;if(type==="bad")beep()}
+function beep(){try{let C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=520;g.gain.value=.045;o.start();o.stop(c.currentTime+.13)}catch(e){}}
+function wrong(msg){showFeedback(msg,"bad")}
+function win(message){if(gameFinished)return;gameFinished=true;stopLoops();let l=levels[currentLevel],w=l.world;completed[currentLevel]=true;unlocked=Math.max(unlocked,Math.min(20,currentLevel+2));if((currentLevel%4===3||currentLevel===18)&&!relics.includes(w))relics.push(w);save();$("resultIcon").textContent=currentLevel===19?"✨":"🏆";$("resultTitle").textContent=currentLevel===19?"The Nutri-Plate is restored!":"Challenge completed!";$("resultStars").textContent="★★★";$("resultMessage").textContent=message||`You cleared ${l.title}. ${currentLevel%4===3?"You also recovered the "+worlds[w].relic+".": "Your journey continues. A new challenge awaits!"}`;$("resultInventory").innerHTML=relics.map(x=>`<span class="inventory-item">${worlds[x].relicIcon} ${worlds[x].relic}</span>`).join("");$("nextButton").textContent=currentLevel===19?"VIEW ADVENTURE MAP":"NEXT CHALLENGE →";showScreen("resultScreen")}
+function nextLevel(){if(currentLevel===19){goHome();return}startLevel(currentLevel+1)}
+function resetMiniGame(){refundCurrentSelections();startLevel(currentLevel)}
+function checkMiniGame(){let l=levels[currentLevel];switch(l.mode){
+ case"sort":checkSort(l);break;case"memory":checkMemory(l);break;case"platform":checkPlatform();break;case"plate":case"restriction":case"final":checkPlate(l);break;case"quiz":case"maze":case"timed":case"word":case"rapid":case"boss":checkQuestions(l);break;case"catch":checkCatch(l);break;case"experiment":checkExperiment(l);break;case"recipe":checkRecipe(l);break;case"shop":case"pack":case"hunt":checkFoodPick(l);break;case"sequence":checkSequence(l);break;case"spot":checkSpot(l);break;case"connect":checkConnect(l);break;
+}}
+function renderSort(l){miniState.answers={};$("gameArea").innerHTML=`<div class="small-label">CHOOSE THE CORRECT GROUP FOR EACH FOOD</div><div class="action-grid" id="sortGrid"></div>`;let opts=["Vegetables","Fruits","Protein","Dairy","Grains","Nuts & Seeds"];let grid=$("sortGrid");l.items.forEach((id,i)=>{let b=document.createElement("div");b.className="choice";b.innerHTML=`<span class="emoji">${foods[id].emoji}</span>${foods[id].name}<select aria-label="Food group" id="sort${i}" style="margin-top:8px;width:100%;background:#242130;color:white;border:1px solid #ffffff22;padding:7px;border-radius:8px"><option value="">Choose group</option>${opts.map(x=>`<option>${x}</option>`).join("")}</select>`;grid.appendChild(b)})}
+function checkSort(l){let ok=l.items.every((id,i)=>$("sort"+i).value===foods[id].group);ok?win("Perfect sorting! You showed the garden keeper that you can identify a range of food groups."):wrong("Some foods are in the wrong group. Check the labels and try again.")}
+function renderMemory(l){miniState.flips=[];miniState.matched=[];let cards=[];l.pairs.forEach((p,i)=>{cards.push({v:p[0],pair:i},{v:p[1],pair:i})});cards.sort(()=>Math.random()-.5);miniState.cards=cards;$("gameArea").innerHTML='<div class="small-label">FLIP TWO CARDS TO FIND A MATCH</div><div class="action-grid" id="memoryGrid"></div>';cards.forEach((c,i)=>{let b=document.createElement("button");b.className="choice";b.id="mem"+i;b.textContent="?";b.onclick=()=>flipMemory(i);$("memoryGrid").appendChild(b)})}
+function flipMemory(i){if(miniState.matched.includes(i)||miniState.flips.includes(i)||miniState.flips.length===2)return;let c=miniState.cards[i];$("mem"+i).textContent=c.v;miniState.flips.push(i);if(miniState.flips.length===2){let[a,b]=miniState.flips;if(miniState.cards[a].pair===miniState.cards[b].pair){miniState.matched.push(a,b);$("mem"+a).classList.add("correct");$("mem"+b).classList.add("correct");miniState.flips=[];if(miniState.matched.length===miniState.cards.length)showFeedback("All pairs matched! Press CHECK to claim the challenge.", "good")}else{setTimeout(()=>{if($("mem"+a))$("mem"+a).textContent="?";if($("mem"+b))$("mem"+b).textContent="?";miniState.flips=[]},700)}}}
+function checkMemory(l){miniState.matched.length===miniState.cards.length?win("You matched every food and nutrient pair. The recipe book is restored."):wrong("There are still unmatched cards. Find every pair first.")}
+function renderPlatform(l){$("actionButton").classList.add("hidden");$("gameArea").innerHTML=`<div class="platform-wrap"><div class="small-label">MOVE: ← → OR A / D · JUMP: SPACE / ↑</div><canvas id="platformCanvas" width="620" height="300"></canvas><div class="platform-controls"><button onpointerdown="platformKeys.left=true" onpointerup="platformKeys.left=false" onpointerleave="platformKeys.left=false">◀</button><button onpointerdown="platformKeys.jump=true" onpointerup="platformKeys.jump=false" onpointerleave="platformKeys.jump=false">⬆</button><button onpointerdown="platformKeys.right=true" onpointerup="platformKeys.right=false" onpointerleave="platformKeys.right=false">▶</button></div><div class="muted" id="platformStatus">Tokens collected: 0 / 3</div></div>`;miniState.tokens=0;miniState.finished=false;player={x:35,y:220,vx:0,vy:0,on:false};let canvas=$("platformCanvas"),ctx=canvas.getContext("2d");miniState.platform={ctx,canvas};let platforms=[{x:0,y:270,w:620,h:30},{x:110,y:220,w:100,h:12},{x:260,y:180,w:100,h:12},{x:420,y:220,w:100,h:12}];let tokenPositions=[{x:150,y:190},{x:300,y:150},{x:460,y:190}];let portal={x:565,y:225};
+ function frame(){if(gameFinished||$("gameScreen").classList.contains("hidden"))return;ctx.clearRect(0,0,620,300);ctx.fillStyle="#24203a";ctx.fillRect(0,0,620,300);ctx.fillStyle="#6d5bc4";platforms.forEach(p=>ctx.fillRect(p.x,p.y,p.w,p.h));ctx.fillStyle="#b8acff";tokenPositions.forEach((t,i)=>{if(!miniState.got?.includes(i)){ctx.beginPath();ctx.arc(t.x,t.y+Math.sin(performance.now()/300+i)*5,9,0,Math.PI*2);ctx.fill()}});ctx.fillStyle="#69d6a1";ctx.fillRect(portal.x,portal.y,25,45);player.vx=(platformKeys.left||platformKeys["ArrowLeft"]||platformKeys.a?-3:0)+(platformKeys.right||platformKeys["ArrowRight"]||platformKeys.d?3:0);if((platformKeys.jump||platformKeys[" "]||platformKeys.ArrowUp)&&player.on){player.vy=-10;player.on=false}player.vy+=.45;player.x=Math.max(0,Math.min(600,player.x+player.vx));player.y+=player.vy;player.on=false;platforms.forEach(p=>{if(player.x+18>p.x&&player.x<p.x+p.w&&player.y+24>=p.y&&player.y+24<=p.y+15&&player.vy>=0){player.y=p.y-24;player.vy=0;player.on=true}});if(player.y>300){player.x=35;player.y=220;player.vy=0}miniState.got=miniState.got||[];tokenPositions.forEach((t,i)=>{if(Math.abs(player.x-t.x)<18&&Math.abs(player.y-t.y)<20&&!miniState.got.includes(i)){miniState.got.push(i);miniState.tokens++;$("platformStatus").textContent=`Tokens collected: ${miniState.tokens} / 3`}});const walkBob=Math.abs(player.vx)>0?Math.sin(performance.now()/65)*2:0;ctx.save();ctx.translate(player.x,player.y+walkBob);ctx.fillStyle="#ffcf70";ctx.beginPath();ctx.roundRect(1,2,18,17,6);ctx.fill();ctx.fillStyle="#51449f";ctx.fillRect(5,8,3,3);ctx.fillRect(13,8,3,3);ctx.strokeStyle="#ffcf70";ctx.lineWidth=4;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(5,19);ctx.lineTo(4+(Math.abs(player.vx)>0?Math.sin(performance.now()/55)*3:0),24);ctx.moveTo(15,19);ctx.lineTo(16-(Math.abs(player.vx)>0?Math.sin(performance.now()/55)*3:0),24);ctx.stroke();ctx.restore();if(player.x>portal.x-8&&player.y>portal.y-30&&miniState.tokens===3){miniState.finished=true;$("platformStatus").textContent="Portal activated! Press CHECK PORTAL.";return}platformLoop=requestAnimationFrame(frame)}
+ frame();window.onkeydown=e=>{if(["ArrowLeft","ArrowRight","ArrowUp"," "].includes(e.key))e.preventDefault();platformKeys[e.key]=true};window.onkeyup=e=>platformKeys[e.key]=false}
+function checkPlatform(){miniState.finished?win("You crossed the garden platforms, collected all three tokens and reached the portal!"):wrong("Collect all three glowing tokens and reach the portal before checking.")}
+function renderPlate(l){selected=[];let groups=["All","Vegetables","Fruits","Protein","Dairy","Grains","Nuts & Seeds","Alternatives","Other"];let foodsHtml=l.foods.map(id=>{let f=foods[id];return `<button class="food-card" id="food_${id}" onclick="togglePlateFood('${id}')"><span class="emoji">${f.emoji}</span><strong>${f.name}</strong><small>${f.cost} pts</small></button>`}).join("");$("gameArea").innerHTML=`<div class="small-label">FOOD COSTS COME FROM YOUR SHARED CAMPAIGN BALANCE</div><div class="stats" style="width:100%"><div class="stat"><small>POINTS LEFT</small><strong id="platePoints">${points}</strong></div><div class="stat"><small>FOODS</small><strong id="plateCount">0</strong></div><div class="stat"><small>SPENT HERE</small><strong id="plateSpent">0</strong></div></div><div class="food-grid">${foodsHtml}</div><div class="plate-wrap"><div class="plate" id="plate"><div class="plate-empty">Choose foods to build your plate.</div></div></div><div class="small-label">NUTRI-METER · AMOUNTS PER APPROXIMATE SERVING</div><div class="meter-area" id="meters"></div>`;updatePlateUI(l)}
+function togglePlateFood(id){if(gameFinished)return;let l=levels[currentLevel];if(selected.includes(id)){selected=selected.filter(x=>x!==id);points+=foods[id].cost}else{if(l.forbidden?.includes(id)){wrong("That food is not allowed in this challenge.");return}if(points<foods[id].cost){wrong("Not enough campaign points for that food. Try a lower-cost option.");return}if(selected.length>=7){wrong("Your plate can hold up to seven foods in this challenge.");return}selected.push(id);points-=foods[id].cost}save();$("pointsText").textContent=points;updatePlateUI(l)}
+function updatePlateUI(l){let p=$("plate");if(!p)return;p.innerHTML=selected.length?selected.map(id=>`<div class="plate-item" title="${foods[id].name}">${foods[id].emoji}</div>`).join(""):'<div class="plate-empty">Choose foods to build your plate.</div>';$("platePoints").textContent=points;$("plateCount").textContent=selected.length;$("plateSpent").textContent=selected.reduce((s,id)=>s+foods[id].cost,0);selected.forEach(id=>$("food_"+id)?.classList.add("selected"));l.foods.forEach(id=>{let b=$("food_"+id);if(b){b.classList.toggle("selected",selected.includes(id));b.querySelector("small").textContent=selected.includes(id)?"SELECTED":foods[id].cost+" pts"}});let totals={};selected.forEach(id=>Object.entries(foods[id].n).forEach(([n,v])=>totals[n]=(totals[n]||0)+v));$("meters").innerHTML=Object.entries(l.targets).map(([n,target])=>{let value=totals[n]||0,pct=Math.min(100,value/target*100);return `<div class="meter"><div class="meter-head"><span>${n}</span><span>${value.toFixed(1)} / ${target}</span></div><div class="meter-track"><div class="meter-fill ${pct>=100?"good":""}" style="width:${pct}%"></div></div></div>`}).join("")}
+function checkPlate(l){let totals={};selected.forEach(id=>Object.entries(foods[id].n).forEach(([n,v])=>totals[n]=(totals[n]||0)+v));let missing=Object.entries(l.targets).filter(([n,t])=>(totals[n]||0)<t);if(missing.length){wrong("The Nutri-Meter needs more: "+missing.map(x=>x[0]).join(", ")+". Adjust your plate and try again.");return}if(new Set(selected.map(id=>foods[id].group)).size<3){wrong("Add foods from at least three different food groups for a varied plate.");return}win(currentLevel===19?"The five relics awaken. Your plate is balanced, the Nutri-Meter shines and the legendary Nutri-Plate has been restored!":"Your plate meets the nutrient amounts and includes a variety of food groups.")}
+function renderQuestions(l){miniState.answers={};let qs=l.questions||l.rounds;$("gameArea").innerHTML=`<div class="small-label">${l.time?"TIME LIMIT · "+l.time+" SECONDS":"ANSWER EVERY QUESTION"}</div><div id="questionList" style="width:100%;display:grid;gap:13px"></div>${l.time?'<div class="timer" id="timerText"></div>':""}`;let ql=$("questionList");qs.forEach((q,i)=>{let d=document.createElement("div");d.innerHTML=`<div style="font-weight:900;font-size:13px;margin-bottom:7px">${i+1}. ${q[0]}</div><div class="action-grid">${q[1].map((a,j)=>`<button class="choice" id="q${i}_${j}" onclick="answerQuestion(${i},${j})">${a}</button>`).join("")}</div>`;ql.appendChild(d)});if(l.time){seconds=l.time;$("timerText").textContent=seconds+"s";timerId=setInterval(()=>{seconds--;$("timerText").textContent=seconds+"s";if(seconds<=0){stopLoops();wrong("Time's up! Restart the challenge to try again.");$("actionButton").disabled=true}},1000)}}
+function answerQuestion(i,j){let l=levels[currentLevel],q=(l.questions||l.rounds)[i];miniState.answers[i]=j;q[1].forEach((_,k)=>$("q"+i+"_"+k).classList.toggle("selected",k===j))}
+function checkQuestions(l){let qs=l.questions||l.rounds;if(qs.some((q,i)=>miniState.answers[i]===undefined)){wrong("Answer every question before checking.");return}if(qs.every((q,i)=>miniState.answers[i]===q[2]))win("Every answer was correct. The challenge is cleared!");else wrong("One or more answers are incorrect. Review the clues and try again.")}
+function renderCatch(l){miniState.caught=[];$("gameArea").innerHTML='<div class="small-label">TAP FOUR FOODS THAT CONTAIN VITAMIN C</div><div class="action-grid" id="catchGrid"></div><div class="muted" id="catchStatus">Correct catches: 0 / 4</div>';l.items.forEach(id=>{let f=foods[id],b=document.createElement("button");b.className="choice";b.innerHTML=`<span class="emoji">${f.emoji}</span>${f.name}`;b.onclick=()=>{if(miniState.caught.includes(id)||b.disabled)return;b.disabled=true;if(l.good.includes(id)){miniState.caught.push(id);b.classList.add("correct");$("catchStatus").textContent=`Correct catches: ${miniState.caught.length} / 4`}else{b.classList.add("wrong");wrong("That food is not one of the intended vitamin C picks. Keep searching.")}};$("catchGrid").appendChild(b)})}
+function checkCatch(l){miniState.caught.length>=4?win("You caught all four vitamin-C-rich foods!"):wrong("You still need to catch four correct foods.")}
+function renderExperiment(l){$("gameArea").innerHTML='<div class="small-label">CHOOSE THE BEST PAIRING</div><div class="action-grid" id="experimentGrid"></div>';l.options.forEach((o,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=o[0];b.onclick=()=>{miniState.choice=i;document.querySelectorAll("#experimentGrid .choice").forEach((x,j)=>x.classList.toggle("selected",j===i))};$("experimentGrid").appendChild(b)})}
+function checkExperiment(l){miniState.choice!==undefined&&l.options[miniState.choice][1]?win("Correct! Vitamin C helps the body absorb non-haem iron from plant foods."):wrong("Try another pairing. Look for plant iron alongside vitamin C.")}
+function renderRecipe(l){miniState.slots={};$("gameArea").innerHTML='<div class="small-label">FILL EACH MEAL SLOT</div><div id="recipeSlots" style="width:100%;display:grid;gap:12px"></div>';let slots=$("recipeSlots");l.slots.forEach((s,i)=>{let d=document.createElement("div");d.innerHTML=`<label style="font-size:12px;font-weight:900">${s}</label><select id="recipe${i}" style="width:100%;margin-top:6px;padding:12px;border-radius:10px;background:#242130;color:white;border:1px solid #ffffff22"><option value="">Choose a food</option>${l.options.map(id=>`<option value="${id}">${foods[id].name}</option>`).join("")}</select>`;slots.appendChild(d)})}
+function checkRecipe(l){let ids=l.slots.map((_,i)=>$("recipe"+i).value);if(ids.some(x=>!x)){wrong("Fill every meal slot.");return}let groups=ids.map(id=>foods[id].group);let ok=groups[0]==="Grains"&&groups[1]==="Protein"&&["Fruits","Vegetables"].includes(groups[2]);ok?win("The power station is running again. You built a meal with a grain, a protein food and a fruit or vegetable."):wrong("Check the food groups for each slot and try again.")}
+function renderFoodPick(l){miniState.picked=[];$("gameArea").innerHTML=`<div class="small-label">SELECT ${l.goal} FOODS · EACH FOOD COSTS POINTS</div><div class="stats" style="width:100%"><div class="stat"><small>POINTS LEFT</small><strong id="pickPoints">${points}</strong></div><div class="stat"><small>SELECTED</small><strong id="pickCount">0/${l.goal}</strong></div></div><div class="food-grid" id="pickGrid"></div>`;l.foods.forEach(id=>{let f=foods[id],b=document.createElement("button");b.className="food-card";b.innerHTML=`<span class="emoji">${f.emoji}</span><strong>${f.name}</strong><small>${f.cost} pts</small>`;b.onclick=()=>togglePick(id,b,l);$("pickGrid").appendChild(b)})}
+function togglePick(id,b,l){if(miniState.picked.includes(id)){miniState.picked=miniState.picked.filter(x=>x!==id);points+=foods[id].cost;b.classList.remove("selected")}else{if(miniState.picked.length>=l.goal){wrong(`Choose only ${l.goal} foods.`);return}if(points<foods[id].cost){wrong("Not enough campaign points for that food.");return}miniState.picked.push(id);points-=foods[id].cost;b.classList.add("selected")}save();$("pointsText").textContent=points;$("pickPoints").textContent=points;$("pickCount").textContent=`${miniState.picked.length}/${l.goal}`}
+function checkFoodPick(l){if(miniState.picked.length!==l.goal){wrong(`Choose exactly ${l.goal} foods.`);return}let groups=new Set(miniState.picked.map(id=>foods[id].group));if(groups.size<3){wrong("Choose foods from at least three different groups.");return}win("Your choices are collected. You used your points carefully and built a varied selection.")}
+function renderSequence(l){miniState.order=[...l.steps].map((_,i)=>i);miniState.order.sort(()=>Math.random()-.5);$("gameArea").innerHTML='<div class="small-label">CLICK THE STEPS IN THE CORRECT ORDER</div><div id="sequenceList" style="width:100%;display:grid;gap:8px"></div>';drawSequence(l)}
+function drawSequence(l){$("sequenceList").innerHTML="";miniState.order.forEach((v,pos)=>{let b=document.createElement("button");b.className="choice";b.textContent=`${pos+1}. ${l.steps[v]}`;b.onclick=()=>{let next=miniState.order.indexOf(v);if(next===0)return;miniState.order.splice(next,1);miniState.order.unshift(v);drawSequence(l)};$("sequenceList").appendChild(b)})}
+function checkSequence(l){miniState.order.every((v,i)=>v===l.answer[i])?win("The instructions are back in the right order. The generator is repaired!"):wrong("The sequence is not quite right. Rearrange the steps and check again.")}
+function renderSpot(l){miniState.spot=[];$("gameArea").innerHTML='<div class="small-label">SELECT THE TWO FOODS THAT BREAK THE RULE</div><div class="action-grid" id="spotGrid"></div>';l.items.forEach((v,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=v;b.onclick=()=>{if(miniState.spot.includes(i)){miniState.spot=miniState.spot.filter(x=>x!==i);b.classList.remove("selected")}else{miniState.spot.push(i);b.classList.add("selected")}};$("spotGrid").appendChild(b)})}
+function checkSpot(l){let a=[...miniState.spot].sort().join(","),b=[...l.answers].sort().join(",");a===b?win("You spotted both dairy foods and protected the dairy-free menu."):wrong("Find exactly two foods that contain dairy.")}
+function renderConnect(l){miniState.connections={};$("gameArea").innerHTML='<div class="small-label">MATCH EACH FOOD TO ITS NUTRIENT</div><div style="width:100%;display:grid;gap:12px" id="connectList"></div>';let choices=[...new Set(l.pairs.map(p=>p[1]))].sort(()=>Math.random()-.5);l.pairs.forEach((p,i)=>{let d=document.createElement("div");d.innerHTML=`<div style="font-size:13px;font-weight:900;margin-bottom:5px">${p[0]}</div><select id="connect${i}" style="width:100%;padding:11px;border-radius:10px;background:#242130;color:white;border:1px solid #ffffff22"><option value="">Choose nutrient</option>${choices.map(x=>`<option>${x}</option>`).join("")}</select>`;$("connectList").appendChild(d)})}
+function checkConnect(l){let ok=l.pairs.every((p,i)=>$("connect"+i).value===p[1]);ok?win("Every food is connected to the correct nutrient clue."):wrong("Some connections are incorrect. Check each match.")}
+function keyHandler(e){if(["ArrowLeft","ArrowRight","ArrowUp"," "].includes(e.key)&&!$("gameScreen").classList.contains("hidden"))e.preventDefault();platformKeys[e.key]=e.type==="keydown"}
+window.addEventListener("keydown",keyHandler);window.addEventListener("keyup",keyHandler);
+renderHome();
 </script>
 </body>
 </html>
-
-
